@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Downloaded files and trained models; sources are listed in DOWNLOADS.md
+data/raw/
+models/
