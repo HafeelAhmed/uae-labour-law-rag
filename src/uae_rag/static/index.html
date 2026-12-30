@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE labour law questions</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9de, #3a4048); --soft: light-dark(#f4f6f8, #1d2126);
+    --main: light-dark(#0b5c4a, #8fd8c3); --wait: light-dark(#875000, #f2c06b); --bad: light-dark(#a32222, #ff9d96); }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 760px; padding: 20px 16px; font: 17px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif;
+    background: light-dark(#fff, #14171a); color: light-dark(#1b2027, #e6e9ec); }
+  header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  h1 { font-size: 1.4rem; line-height: 1.3; margin: 0; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px;
+    min-height: 44px; background: var(--soft); color: inherit; }
+  button:disabled { opacity: .55; cursor: default; }
+  form button { background: #0b5c4a; border-color: #0b5c4a; color: #fff; font-weight: 600; }
+  :focus-visible { outline: 3px solid #4c8fe0; outline-offset: 2px; }
+  #notice { border-inline-start: 4px solid var(--wait); background: var(--soft); padding: 8px 12px; font-size: .92rem; }
+  #examples { display: flex; flex-direction: column; gap: 8px; }
+  #examples button { text-align: start; }
+  label { display: block; font-weight: 600; margin: 20px 0 6px; }
+  textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--soft); color: inherit; resize: vertical; }
+  article { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 16px; }
+  h2 { font-size: 1.1rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+  .answer p { margin: 0 0 8px; }
+  .mark { color: var(--main); font-weight: 600; white-space: nowrap; }
+  .status { color: var(--wait); font-weight: 600; }
+  #error { color: var(--bad); font-weight: 600; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  .original { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
+  .small { font-size: .88rem; }
+  a { color: var(--main); }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><button id="switch" type="button"></button></header>
+<p id="intro"></p>
+<p id="notice"></p>
+<main>
+  <h2 id="try"></h2>
+  <div id="examples"></div>
+  <form id="form">
+    <label for="question" id="label"></label>
+    <textarea id="question" rows="3" maxlength="500" dir="auto" required></textarea>
+    <p><button id="send"></button></p>
+  </form>
+  <p id="error" role="alert"></p>
+  <p id="progress" role="status"></p>
+  <div id="answers"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TEXT = {
+  en: {
+    title: "Questions about UAE labour law", other: "العربية",
+    intro: "Ask in English or Arabic. The answer comes only from the labour law and its executive regulations, for private-sector work.",
+    notice: "Not legal advice. The text is the October 2025 version. It does not include the amendment announced on 17 December 2026. An AI model writes the answers and can be wrong: check the source under each answer.",
+    try: "Examples", label: "Your question", send: "Ask", thinking: "Reading the law. This usually takes 5 to 15 seconds…",
+    refused: "I can't answer this from the labour law and its executive regulations.",
+    search_only: "Search results only, not an answer. The AI model is not running, so these are the passages that match best.",
+    sources: "Sources", article: "Article", page: "PDF page", open: "Open the official PDF", seconds: "seconds",
+    examples: ["Do we work shorter hours in Ramadan?", "I live in a company room and I just finished my job. When do I have to move out?",
+      "My residence visa was cancelled. How many days can I stay in the UAE?"],
+  },
+  ar: {
+    title: "أسئلة عن قانون العمل الإماراتي", other: "English",
+    intro: "اسأل بالعربية أو الإنجليزية. الإجابة من قانون العمل ولائحته التنفيذية فقط، وتخص العمل في القطاع الخاص.",
+    notice: "ليست استشارة قانونية. النص هو نسخة أكتوبر 2025، ولا يشمل التعديل المعلن في 17 ديسمبر 2026. يكتب الإجابات نموذج ذكاء اصطناعي وقد يخطئ: راجع المصدر تحت كل إجابة.",
+    try: "أمثلة", label: "سؤالك", send: "اسأل", thinking: "جارٍ قراءة القانون. يستغرق هذا عادةً من 5 إلى 15 ثانية…",
+    refused: "لا أستطيع الإجابة عن هذا السؤال من قانون العمل ولائحته التنفيذية.",
+    search_only: "نتائج بحث فقط وليست إجابة. نموذج الذكاء الاصطناعي لا يعمل، وهذه أقرب النصوص إلى سؤالك.",
+    sources: "المصادر", article: "المادة", page: "صفحة الملف", open: "افتح الملف الرسمي", seconds: "ثانية",
+    examples: ["هل يقل الدوام في رمضان؟", "إذا جاء العيد وأنا في إجازتي السنوية، هل تروح أيام العيد من رصيدي؟",
+      "كم غرامة التأخير عن كل يوم بعد انتهاء الإقامة؟"],
+  },
+};
+
+// Everything is added as text, never as HTML, because questions and model output are untrusted.
+function add(parent, tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
+}
+
+function setLanguage(language) {
+  const text = TEXT[language];
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  document.title = text.title;
+  for (const id of ["title", "intro", "notice", "try", "label", "send"]) $(id).textContent = text[id];
+  $("switch").textContent = text.other;
+  $("switch").lang = language === "ar" ? "en" : "ar";
+  $("switch").onclick = () => setLanguage(language === "ar" ? "en" : "ar");
+  $("examples").replaceChildren();
+  for (const example of text.examples) {
+    const button = add($("examples"), "button", example);
+    button.type = "button";
+    button.onclick = () => { $("question").value = example; $("form").requestSubmit(); };
+  }
+}
+
+function draw(question, reply) {
+  const text = TEXT[reply.language];
+  const box = document.createElement("article");
+  box.lang = reply.language;
+  box.dir = reply.language === "ar" ? "rtl" : "ltr";
+  add(box, "h2", question).dir = "auto";
+  const answer = add(box, "div", "", "answer");
+  if (reply.status !== "answered") add(answer, "p", text[reply.status], "status");
+  for (const sentence of reply.sentences) {
+    const line = add(answer, "p", sentence.text + " ");
+    add(line, "span", sentence.sources.map(n => `[${n}]`).join(" "), "mark");
+  }
+  if (reply.sources.length) add(box, "h2", text.sources);
+  for (const source of reply.sources) {
+    const details = add(box, "details");
+    add(details, "summary", `[${source.number}] ${text.article} ${source.article_number}: ${source.article_title}`);
+    add(details, "p", source.document, "small");
+    add(details, "p", source.text, "original");
+    const link = add(add(details, "p", "", "small"), "a", `${text.open} (${text.page} ${source.pages.join(", ")})`);
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  add(box, "p", `${reply.seconds} ${text.seconds}`, "small");
+  $("answers").prepend(box);
+  box.tabIndex = -1;
+  box.focus();
+}
+
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  if (!question || $("send").disabled) return;
+  $("error").textContent = "";
+  $("send").disabled = true;
+  $("progress").textContent = TEXT[document.documentElement.lang].thinking;
+  try {
+    const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }) });
+    const reply = await response.json();
+    if (!response.ok) throw new Error(reply.detail);
+    draw(question, reply);
+    $("question").value = "";
+  } catch (error) {
+    $("error").textContent = error.message;
+  } finally {
+    $("send").disabled = false;
+    $("progress").textContent = "";
+  }
+};
+setLanguage(navigator.language.startsWith("ar") ? "ar" : "en");
+</script>
+</body>
+</html>
