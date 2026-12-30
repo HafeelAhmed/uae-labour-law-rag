@@ -17,7 +17,8 @@ several passages of at most 250 words (up to 275 when an amendment note is added
 ## Sources
 Two PDFs from the Ministry of Human Resources and Emiratisation (MOHRE), one per language. Each holds both documents.
 `version_date` is the creation date stored inside the PDF (16 October 2025), because no date is printed on it.
-The Arabic text is the original; the English is the ministry's translation.
+The ministry publishes both languages. We could not open an official page that says which one counts when they differ, so
+this project does not say so either.
 
 ## Licence and terms
 - Article 3 of the UAE copyright law ([Federal Decree-Law 38 of 2021](https://added.gov.ae/ipu/-/media/Files/Batch-3/copyright.pdf))
@@ -74,6 +75,18 @@ signatures are left out.
 
 The Arabic articles not listed above were checked by script only. Nobody who reads Arabic as a first language has reviewed
 the text yet.
+
+## Where the Arabic and English texts say different things
+Each was compared on images of both PDF pages. The app shows a warning on these four articles, in the language of the
+question, from `data/text_differences.json`. Other differences may exist: only numbers were compared for every article.
+
+| Article | English text | Arabic text |
+|---|---|---|
+| Law 39(1)(c), penalty deduction | "not less than" 5 days' wage per month | not more than 5 days' wage |
+| Law 42(9), end of the contract | the worker **fails** to fulfil the conditions for renewing the work permit | the worker **fulfils** them |
+| Law 54(3), challenging a ministry decision | Court of Appeal | Court of First Instance |
+| Law 54(2), claims of any size | the ministry decides if **neither** party broke an earlier settlement | if **a** party did not keep to it |
+| Resolution 12(3), non-competition clause | does not apply if the contract ended because of the employer | words are missing, so the sentence is not complete |
 
 ## Mistakes and differences in the official PDFs
 They are kept as printed, except the first one, which would lose an article.
