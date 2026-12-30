@@ -1,6 +1,6 @@
 # Arabic and English RAG over UAE labour rules
 
-> Status: set up, nothing measured yet. See [PLAN.md](PLAN.md).
+> Status: documents collected and cleaned (milestone 1). No search or answers yet, nothing measured. See [PLAN.md](PLAN.md).
 
 ## Problem
 UAE labour rules are spread across long documents, and a wrong answer can mislead people.
@@ -24,6 +24,8 @@ Needs [uv](https://docs.astral.sh/uv/). uv installs Python 3.12 if it is missing
 
 ```
 uv sync                 # install
+uv run python -m uae_rag.download   # get the two official PDFs (1.7 MB)
+uv run python -m uae_rag.passages   # turn them into passages
 uv run pytest           # test
 uv run ruff check .     # lint
 uv run ruff format --check .
@@ -37,9 +39,11 @@ Not measured yet. Baseline: plain keyword search (BM25).
 Not measured yet.
 
 ## Limitations
-Not legal advice. Covers only the documents listed in DOWNLOADS.md.
+- Not legal advice. Covers only the documents listed in DOWNLOADS.md.
+- The labour law was amended again in December 2026. That change is not included; see [docs/DATA.md](docs/DATA.md).
 
 ## Data and models
+The text, its sources, terms and checks are described in [docs/DATA.md](docs/DATA.md).
 Every download, with source and licence, is listed in [DOWNLOADS.md](DOWNLOADS.md).
 
 ## Licence
