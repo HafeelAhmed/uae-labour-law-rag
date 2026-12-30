@@ -148,6 +148,15 @@ def test_keyword_search_returns_nothing_without_a_shared_word(files: tuple[Path,
     assert ids(files, "bm25", "zebra") == []
 
 
+def test_command_needs_passages_before_the_download(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(index, "PASSAGES", tmp_path / "passages.jsonl")
+    monkeypatch.setattr(index, "download_model", lambda: pytest.fail("downloaded"))
+    with pytest.raises(SystemExit, match=r"uae_rag\.passages"):
+        index.main()
+
+
 def test_unknown_method(files: tuple[Path, Path]) -> None:
     with pytest.raises(ValueError, match="bm25, embedding, hybrid"):
         ids(files, "magic", "leave")

@@ -98,6 +98,10 @@ def load(passages_file: Path = PASSAGES, index_file: Path = INDEX) -> tuple[list
 
 def main() -> None:
     """Get the model if needed, then build the index if anything changed."""
+    try:
+        fingerprint(PASSAGES)  # before a 135 MB download
+    except IndexNotReadyError as error:
+        raise SystemExit(str(error)) from error
     download_model()
     started = time.perf_counter()
     if build(lambda texts: E5Embedder().passages(texts)):
