@@ -126,6 +126,24 @@ def test_odd_questions(files: tuple[Path, Path], method: str) -> None:
         ids(files, method, "leave", count=0)
 
 
+def test_weak_keyword_matches_do_not_bury_the_best_embedding_match(
+    files: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Only the model finds passage 0; every other passage shares the word "worker".
+    crowd = [passage("en", n, "Rules", "worker " + "word " * n) for n in range(2, 30)]
+    write(files[0], [passage("en", 1, "Passports", "Keeping travel papers."), *crowd])
+    index.build(lambda texts: np.eye(len(texts), 64, dtype=np.float32), *files)
+
+    def only_first(question: str) -> Vectors:
+        return np.linspace(1, 0, 64, dtype=np.float32)
+
+    search = load_search("hybrid", embed=only_first, passages_file=files[0], index_file=files[1])
+    assert "law/en/1/1" in [found.id for found in search("worker", 12)]
+    monkeypatch.setattr("uae_rag.search.DEPTH", 29)
+    search = load_search("hybrid", embed=only_first, passages_file=files[0], index_file=files[1])
+    assert "law/en/1/1" not in [found.id for found in search("worker", 12)]
+
+
 def test_keyword_search_returns_nothing_without_a_shared_word(files: tuple[Path, Path]) -> None:
     assert ids(files, "bm25", "zebra") == []
 

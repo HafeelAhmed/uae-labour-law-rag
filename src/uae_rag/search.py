@@ -13,10 +13,12 @@ from uae_rag.layout import Language
 from uae_rag.models import PASSAGES, Passage
 
 METHODS = ("bm25", "embedding", "hybrid")
+# Why these values: docs/SEARCH.md. STEM and DEPTH were chosen on the tuning questions.
 K1 = 1.2
 B = 0.75
-STEM = False
+STEM = True
 RRF_K = 60
+DEPTH = 10  # the best passages of each method that are joined; more only adds weak matches
 
 Search = Callable[[str, int], list[Passage]]
 
@@ -84,6 +86,8 @@ def load_search(
         if embed is not None:
             similarity = all_vectors[chosen] @ embed(question)
             rankings.append([int(i) for i in np.argsort(-similarity, kind="stable")])
-        return [everything[chosen[i]] for i in fuse(rankings)[:count]]
+        depth = max(DEPTH, count)
+        best = fuse([ranking[:depth] for ranking in rankings])[:count]
+        return [everything[chosen[i]] for i in best]
 
     return search
