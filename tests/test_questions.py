@@ -20,6 +20,8 @@ def test_counts_and_split_are_balanced() -> None:
         assert counts[language, True, "test"] == 28
         assert counts[language, False, "tuning"] == 3
         assert counts[language, False, "test"] == 7
+        assert counts[language, True, "final"] == 15
+        assert counts[language, False, "final"] == 5
 
 
 def test_sources_exist() -> None:

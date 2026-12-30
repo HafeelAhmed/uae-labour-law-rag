@@ -2,16 +2,22 @@
 
 **Drafted for this project. Not written or checked by Hafeel yet.**
 
-`questions.jsonl` holds 100 questions, one per line. `review.md` shows the same questions in an easy-to-read list.
+`questions.jsonl` holds 140 questions, one per line. `review.md` shows the same questions in an easy-to-read list.
 
-| | Tuning: answerable | Tuning: unanswerable | Test: answerable | Test: unanswerable |
-|---|---|---|---|---|
-| Arabic | 12 | 3 | 28 | 7 |
-| English | 12 | 3 | 28 | 7 |
+Answerable + unanswerable questions in each split:
 
-Use the tuning split to choose settings. Use the test split only for the final numbers. The split was drawn at random
-once and is saved in the file. Ten questions exist in both languages, to compare the languages; both sides of a pair
-are in the same split.
+| | Tuning | Test | Final |
+|---|---|---|---|
+| Arabic | 12 + 3 | 28 + 7 | 15 + 5 |
+| English | 12 + 3 | 28 + 7 | 15 + 5 |
+
+- **Tuning:** for choosing settings.
+- **Test:** the first measurement. The answer checks were changed after a review that followed it, so it is no longer
+  unseen.
+- **Final:** new questions written after that review. Score them once, after all changes, and do not tune on them.
+
+Tuning and test were drawn at random once from the first 100 questions; the split is saved in the file. Ten of those
+questions exist in both languages, to compare the languages; both sides of a pair are in the same split.
 
 ## How to review (for Hafeel)
 Open `review.md` next to `questions.jsonl`. For each question:
@@ -21,7 +27,7 @@ Open `review.md` next to `questions.jsonl`. For each question:
 - [ ] For "the system should refuse": is the answer really missing from both documents?
 - [ ] Tick the box in `review.md`. If something is wrong, correct the line in `questions.jsonl`.
 
-Start with the ones marked "Check first". You can stop at any time and continue later. After editing, run
+Start with the ones marked "Check first" or "Note for Hafeel". You can stop at any time and continue later. After editing, run
 `uv run pytest tests/test_questions.py`: it finds broken lines, unknown articles and answers that miss their own key facts.
 Then run the scoring again. Scores from before and after an edit cannot be compared; each result file stores a
 checksum of the questions. When all are checked, change the line at the top of this file and of `review.md`, and
@@ -41,7 +47,7 @@ checksum of the questions. When all are checked, change the line at the top of t
 ## How the answers were checked
 Each answer was compared with its articles in Arabic and in English. A script then confirmed that the phrase
 supporting the answer is in every listed article, in both languages. Questions were avoided where the two official
-texts disagree: labour law Articles 39(1)(c), 42(9) and 54(3).
+texts disagree: labour law Articles 39(1)(c), 42(9) and 54(3), and Article 12(3) of the regulations.
 
 ## Metrics
 All are reported for all questions, Arabic and English, with n. Shares have a 95% Wilson interval.
@@ -65,4 +71,5 @@ All are reported for all questions, Arabic and English, with n. Shares have a 95
 - A hit means the right article, not the right part of a long article.
 - Some refusals are a matter of judgement: for a housemaid's days off, "this law does not cover domestic workers" is
   helpful, but it must still be marked as a refusal to count.
-- 28 test questions per language is a small number, so the intervals are wide.
+- 28 answerable test questions and 15 answerable final questions per language are small numbers, so the intervals are
+  wide.

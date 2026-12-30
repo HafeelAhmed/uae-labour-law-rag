@@ -12,7 +12,7 @@ from uae_rag.models import ROOT, Strict
 QUESTIONS = ROOT / "evaluation" / "questions.jsonl"
 Z_95 = 1.959964  # normal value for a 95% interval
 
-Split = Literal["tuning", "test"]
+Split = Literal["tuning", "test", "final"]
 GROUPS: tuple[Literal["all"] | Language, ...] = ("all", "ar", "en")
 
 

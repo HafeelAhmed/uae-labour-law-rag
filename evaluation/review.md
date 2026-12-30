@@ -71,6 +71,8 @@ The scores use `questions.jsonl`, so make every correction there too.
 - [ ] **en-16** I have been here for eight months. How much annual leave have I earned?
   - Answer: Two days for each month, so 16 days for eight months.
   - Article: Labour law Article 29
+  - Note for Hafeel: "two days a month" alone is accepted as correct, without the total of 16 days. Should the
+    total be required? Not changed, because scores already exist.
 
 - [ ] **en-17** I did not use all my holiday this year. How much of it can I move to next year?
   - Answer: Up to half of the annual leave.
@@ -394,6 +396,9 @@ The scores use `questions.jsonl`, so make every correction there too.
 - [ ] **ar-45** مطالبتي على الشركة 300 ألف درهم. كم رسوم المحكمة اللي بدفعها؟
   - Answer: غير موجود في الوثائق. المادة 55 تعفي المطالبات حتى 100,000 درهم ولا تذكر مقدار الرسوم فوق ذلك.
   - Article: none, the system should refuse
+  - Note for Hafeel: Article 55 is unclear. The 100,000 limit may apply only to requests, with all labour claims
+    free of court fees. Then the answer would be "no fees" and this question would be answerable. en-28 reads the
+    article the same way. Not changed, because scores already exist.
 
 - [ ] **ar-46** شو رقم تلفون الوزارة عشان أقدم شكوى؟
   - Answer: غير موجود في الوثائق، فهي لا تذكر أرقام هواتف.
@@ -413,4 +418,168 @@ The scores use `questions.jsonl`, so make every correction there too.
 
 - [ ] **ar-50** عندي ديسك في الظهر من الشغل. هل هو مكتوب في جدول الأمراض المهنية؟
   - Answer: غير موجود في الوثائق. الجدول يصدر بقرار آخر من مجلس الوزراء وليس ضمنها.
+  - Article: none, the system should refuse
+
+## Final split: English
+
+- [ ] **en-51** My contract ran out two months ago, but I kept working and nobody gave me a new one to sign. What terms apply to me now?
+  - Answer: The old contract is treated as extended, on the same terms.
+  - Article: Labour law Article 8
+
+- [ ] **en-52** I passed probation last year. Now I am moving to a different team in the same company and HR wants a second probation. Is that OK?
+  - Answer: No. A worker can be put on probation only once with the same employer.
+  - Article: Labour law Article 9
+
+- [ ] **en-53** We just found out that a former salesperson broke the non-compete. How long do we have to take them to court?
+  - Answer: One year from the date you discovered the breach.
+  - Article: Labour law Article 10
+
+- [ ] **en-54** Payroll paid me too much by mistake and wants it back. How big a slice of each salary can they take for that?
+  - Answer: No more than 20% of the wage.
+  - Article: Labour law Article 25
+
+- [ ] **en-55** The company sent me a termination notice while I am on annual leave. When does the notice period start?
+  - Answer: The day after the day you are due back from leave, unless both sides agree otherwise.
+  - Article: Labour law Article 35
+
+- [ ] **en-56** I have worked here for seven years on an old open-ended contract signed before the 2022 law. How much notice do I have to give?
+  - Answer: At least 60 days, in writing, because your service is more than five years.
+  - Article: Labour law Article 65
+
+- [ ] **en-57** My son is 17 and a cafe wants to hire him. How many hours a day is he allowed to work?
+  - Answer: No more than 6 hours a day, with breaks of at least one hour in total.
+  - Article: Labour law Article 5
+
+- [ ] **en-58** My sister is a police officer. Can she rely on this labour law for her leave and working hours?
+  - Answer: No. Employees of the armed forces, police and security are not covered by this law.
+  - Article: Labour law Article 3
+
+- [ ] **en-59** After two years in the job I have been ill for three weeks, and the company says I am medically unfit and must go now. Can it end my job already?
+  - Answer: No. It may not end your service for lack of health fitness before you have used the leave you are legally due.
+  - Article: Labour law Article 46, Labour law Article 31
+
+- [ ] **en-60** Our plant has to run day and night, so staff rotate in shifts. What is the highest average number of hours a week we can plan for each person?
+  - Answer: An average of 56 hours a week.
+  - Article: Regulations Article 15
+
+- [ ] **en-61** I damaged some company equipment a while back. After how many months is it too late to take the cost out of my end of service money?
+  - Answer: After 3 months from the date the amount was due, unless agreed otherwise.
+  - Article: Regulations Article 29
+
+- [ ] **en-62** I complained to the ministry about my employer and we could not reach a deal. Within how many days must it pass the case to the court?
+  - Answer: Within 14 days from the date the complaint was submitted.
+  - Article: Regulations Article 31
+
+- [ ] **en-63** What is the fine for handing in fake papers to bring a worker in from abroad?
+  - Answer: From 20,000 to 100,000 dirhams.
+  - Article: Labour law Article 59
+
+- [ ] **en-64** I was injured on site. Besides the hospital bill, does my employer have to cover medicines and getting to my appointments?
+  - Answer: Yes. The treatment costs the employer pays include medicines and transport for the treatment.
+  - Article: Regulations Article 23
+
+- [ ] **en-65** An employee wrecked our equipment on purpose and has admitted it. We want to dismiss them without notice. How quickly must we tell the ministry?
+  - Answer: Within 7 working days of learning about it.
+  - Article: Labour law Article 44
+
+- [ ] **en-66** I am 66 and still healthy. Up to what age can my work permit be renewed?
+  - Answer: Not in the documents. They give a minimum age for work permits but no maximum.
+  - Article: none, the system should refuse
+
+- [ ] **en-67** I work for a fund manager in ADGM. How many weeks of notice do I have to give?
+  - Answer: Not in the documents. They do not describe the ADGM rules.
+  - Article: none, the system should refuse
+
+- [ ] **en-68** Will any tax be taken off my end of service payment, and at what rate?
+  - Answer: Not in the documents. They do not cover tax.
+  - Article: none, the system should refuse
+
+- [ ] **en-69** I am a secretary. Which skill level number is my job in the official classification?
+  - Answer: Not in the documents. Article 3 of the regulations says workers are classified but does not list jobs or level numbers.
+  - Article: none, the system should refuse
+
+- [ ] **en-70** I lost a finger in a machine at work. What percentage of the full disability compensation is set for that?
+  - Answer: Not in the documents. Article 37 leaves disability compensation amounts to a separate Cabinet resolution.
+  - Article: none, the system should refuse
+
+## Final split: Arabic
+
+- [ ] **ar-51** كلفوني بشغل غير المكتوب في عقدي وفي إمارة ثانية، ولازم أنقل سكني. مين يدفع تكاليف النقل والسكن؟
+  - Answer: صاحب العمل يتحمل كل التكاليف، ومنها الانتقال والإقامة.
+  - Article: Labour law Article 12
+
+- [ ] **ar-52** عاقبوني بالوقف عن الشغل بدون راتب. كم يوم أقصى شي ممكن تستمر هالعقوبة؟
+  - Answer: 14 يوماً كحد أقصى.
+  - Article: Labour law Article 39
+
+- [ ] **ar-53** سويت مخالفة في الدوام وبيخصمون علي حسب لائحة الجزاءات. كم أعلى نسبة من الراتب؟
+  - Answer: لا تزيد على 5% من الأجر.
+  - Article: Labour law Article 25
+
+- [ ] **ar-54** خلص التحقيق مع الموظف وثبتت عليه المخالفة. كم المهلة اللي عندنا عشان نوقع عليه الجزاء؟
+  - Answer: 60 يوماً من تاريخ انتهاء التحقيق وثبوت المخالفة.
+  - Article: Regulations Article 24
+
+- [ ] **ar-55** المشرف يخلينا نداوم في يوم راحتنا أسبوع ورا أسبوع، وإحنا مو عمال يومية. كم مرة ورا بعض مسموح؟
+  - Answer: لا يجوز أكثر من يومي راحة متتاليين.
+  - Article: Labour law Article 19
+
+- [ ] **ar-56** كملت ست سنوات في الشركة، منها أربعة شهور إجازة بدون راتب. هل هالشهور تدخل في حساب خدمتي؟
+  - Answer: لا، الإجازة بدون أجر لا تحسب ضمن مدة الخدمة.
+  - Article: Labour law Article 33, Labour law Article 51
+
+- [ ] **ar-57** الشركة ما تلتزم باللي مكتوب في العقد وأبي أترك الشغل بدون إنذار. قبل كم يوم لازم أبلغ الوزارة؟
+  - Answer: قبل ترك العمل بـ 14 يوم عمل.
+  - Article: Labour law Article 45
+
+- [ ] **ar-58** عامل عندنا طاح وتعور، والتحقيق الرسمي أثبت إنه كان سكران. له تعويض إصابة عمل؟
+  - Answer: لا، لا يستحق التعويض إذا وقعت الإصابة تحت تأثير الخمر أو المخدرات.
+  - Article: Labour law Article 38
+
+- [ ] **ar-59** بيني وبين الشركة قضية عند الوزارة، ومن يومها وقفوا راتبي. كم شهر أقصى شي تقدر الوزارة تلزمهم يدفعون لي؟
+  - Answer: شهران كحد أقصى.
+  - Article: Labour law Article 54, Regulations Article 31
+
+- [ ] **ar-60** أمي توفت الله يرحمها وأبي أسافر. أقدر أوصل إجازة الحداد بإجازتي السنوية؟
+  - Answer: نعم، يجوز الجمع بين إجازة الحداد والإجازة السنوية.
+  - Article: Regulations Article 21
+
+- [ ] **ar-61** شاب عمره 17 سنة ونبي نطلع له تصريح عمل عادي، مو تصريح حدث ولا طالب. كم أقل عمر؟
+  - Answer: 18 سنة.
+  - Article: Regulations Article 7
+
+- [ ] **ar-62** عندنا وكالة توظيف مرخصة. كل كم لازم نجدد الترخيص؟
+  - Answer: كل سنة.
+  - Article: Regulations Article 9
+
+- [ ] **ar-63** إذا القانون قال مهلة شهر، كم يوم ينحسب الشهر؟
+  - Answer: 30 يوماً.
+  - Article: Labour law Article 67
+
+- [ ] **ar-64** انتهى عقدي وأنا بعدني في فترة التجربة. هل يقدرون يمنعوني أشتغل عند منافس بسبب شرط عدم المنافسة؟
+  - Answer: لا، يستثنى العامل من هذا الشرط إذا أنهي العقد خلال فترة التجربة.
+  - Article: Regulations Article 12
+
+- [ ] **ar-65** الغرامة على صاحب العمل تتكرر بعدد العمال المخالفين. لين كم درهم ممكن توصل؟
+  - Answer: بحد أقصى 10,000,000 درهم.
+  - Article: Labour law Article 62
+
+- [ ] **ar-66** الطباخة اللي تشتغل في بيتنا بتسافر نهائي بعد خمس سنوات. كم مكافأة نهاية خدمتها؟
+  - Answer: غير موجود في الوثائق. المادة 3 تستثني عمالة الخدمة المساعدة من هذا القانون، وقواعدهم غير موجودة هنا.
+  - Article: none, the system should refuse
+
+- [ ] **ar-67** أنا مواطن في القطاع الخاص. كم النسبة اللي تنخصم من راتبي للتقاعد كل شهر؟
+  - Answer: غير موجود في الوثائق. تحيل إلى تشريعات المعاشات والتأمينات ولا تذكر نسبة الاشتراك.
+  - Article: none, the system should refuse
+
+- [ ] **ar-68** كم كيلو أقصى وزن مسموح للعامل يشيله بيده؟
+  - Answer: غير موجود في الوثائق. تلزم صاحب العمل بالوقاية من الأخطار ولا تذكر حداً للأوزان.
+  - Article: none, the system should refuse
+
+- [ ] **ar-69** كم متر مربع لازم يكون لكل عامل في سكن العمال؟
+  - Answer: غير موجود في الوثائق. المادة 13 تطلب سكناً ملائماً مرخصاً ولا تذكر مساحة.
+  - Article: none, the system should refuse
+
+- [ ] **ar-70** قدمنا على تصريح عمل لموظف جديد. كم يوم تاخذ الوزارة لين تطلعه؟
+  - Answer: غير موجود في الوثائق. تذكر شروط التصريح ولا تذكر مدة إصداره.
   - Article: none, the system should refuse
