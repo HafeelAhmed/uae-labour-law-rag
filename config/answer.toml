@@ -2,8 +2,9 @@
 base_url = "http://127.0.0.1:11434"
 model = "qwen3.5:4b"
 prompt = "answer-v1.md"
-# How passages are found: "bm25", "embedding" or "hybrid".
-search = "hybrid"
+# How passages are found: "bm25", "embedding" or "hybrid". On the tuning questions, embedding and hybrid tied: both gave
+# 21 of 24 accurate answers and 5 of 6 right refusals. Embedding was chosen because it is simpler.
+search = "embedding"
 # Passages given to the model, plus Article 3 (who the law covers) if it was not found.
 passages = 6
 # Tries per question. After that the system refuses.
