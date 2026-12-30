@@ -23,7 +23,12 @@ class AnswerSettings(Strict):
     attempts: int = Field(ge=1, le=5)
     temperature: float = Field(ge=0, le=2)
     seed: int
+    top_k: int = Field(ge=0)
+    top_p: float = Field(gt=0, le=1)
+    min_p: float = Field(ge=0, le=1)
+    repeat_penalty: float = Field(ge=1, le=2)
     presence_penalty: float = Field(ge=0, le=2)
+    frequency_penalty: float = Field(ge=0, le=2)
     context_tokens: int = Field(ge=2048)
     max_output_tokens: int = Field(ge=100)
     gpu_layers: int = Field(ge=0)

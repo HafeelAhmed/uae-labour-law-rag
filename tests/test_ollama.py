@@ -35,7 +35,11 @@ def test_chat_sends_the_settings_and_schema() -> None:
     body = json.loads(seen[0].content)
     assert body["format"] == {"type": "object"}
     assert (body["think"], body["stream"]) == (False, False)
-    assert body["options"]["num_ctx"] == SETTINGS.context_tokens
+    options = body["options"]
+    assert options["num_ctx"] == SETTINGS.context_tokens
+    # Left out, each of these would silently take the default of the model file or of Ollama.
+    for name in ("top_k", "top_p", "min_p", "repeat_penalty", "frequency_penalty"):
+        assert options[name] == getattr(SETTINGS, name)
 
 
 def test_server_error_is_tried_again() -> None:

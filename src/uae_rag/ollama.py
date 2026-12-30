@@ -78,7 +78,12 @@ class OllamaClient:
             "options": {
                 "temperature": settings.temperature,
                 "seed": settings.seed,
+                "top_k": settings.top_k,
+                "top_p": settings.top_p,
+                "min_p": settings.min_p,
+                "repeat_penalty": settings.repeat_penalty,
                 "presence_penalty": settings.presence_penalty,
+                "frequency_penalty": settings.frequency_penalty,
                 "num_ctx": settings.context_tokens,
                 "num_gpu": settings.gpu_layers,
                 "num_thread": settings.cpu_threads,
