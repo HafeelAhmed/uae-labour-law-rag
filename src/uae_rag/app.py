@@ -56,6 +56,7 @@ class Source(Strict):
     """An original passage. `number` is the number shown next to the sentences."""
 
     number: int
+    document_id: str
     document: str
     article_number: int
     article_title: str
@@ -85,6 +86,7 @@ def to_reply(result: Result, documents: Sequence[Document], seconds: float) -> R
         sources.append(
             Source(
                 number=number,
+                document_id=passage.document_id,
                 document=titles[passage.document_id],
                 article_number=passage.article_number,
                 article_title=passage.article_title,

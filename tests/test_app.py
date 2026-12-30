@@ -50,6 +50,11 @@ def test_only_cited_passages_are_shown_and_renumbered() -> None:
     assert "replies" not in reply
 
 
+def test_page_has_a_short_name_for_every_document() -> None:
+    page = app_module.PAGE.read_text(encoding="utf-8")
+    assert all(page.count(f'"{document.id}": ') == 2 for document in load_sources().documents)
+
+
 def test_search_only_shows_every_passage() -> None:
     result = ANSWERED.model_copy(update={"status": "search_only", "sentences": []})
     reply = client(result).post("/api/ask", json={"question": "Leave?"}).json()
