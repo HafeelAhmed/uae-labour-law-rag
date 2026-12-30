@@ -5,16 +5,15 @@ from the stored passages. A reply that fails a check is tried again, and then be
 """
 
 import json
-import re
 from collections.abc import Callable, Sequence
 from typing import Any, Literal, Protocol
 
 from pydantic import Field, ValidationError
 
-from uae_rag._keyword import normalise
 from uae_rag.layout import Language
 from uae_rag.models import PASSAGES, Passage, Strict
 from uae_rag.ollama import ModelUnavailableError, Reply
+from uae_rag.quantities import unsupported
 from uae_rag.search import Search, question_language
 
 # Always given to the model: it lists the groups that the law does not cover.
@@ -39,30 +38,8 @@ EXCLUDED: dict[Language, dict[Group, str]] = {
     },
 }
 LANGUAGE_NAMES: dict[Language, str] = {"en": "English", "ar": "Arabic"}
-UNITS = {
-    2: "two اثنان اثنين اثنتان اثنتين يومان يومين شهران شهرين سنتان سنتين عامان عامين "
-    "ساعتان ساعتين اسبوعان اسبوعين",
-    3: "three ثلاث ثلاثه",
-    4: "four اربع اربعه",
-    5: "five خمس خمسه",
-    6: "six ست سته",
-    7: "seven سبع سبعه",
-    8: "eight ثمان ثماني ثمانيه",
-    9: "nine تسع تسعه",
-    10: "ten عشر عشره",
-    12: "twelve",
-    14: "fourteen",
-    15: "fifteen",
-    20: "twenty عشرون عشرين",
-    30: "thirty ثلاثون ثلاثين",
-    40: "forty اربعون اربعين",
-    50: "fifty خمسون خمسين",
-    60: "sixty ستون ستين",
-    70: "seventy سبعون سبعين",
-    80: "eighty ثمانون ثمانين",
-    90: "ninety تسعون تسعين",
-}
-NUMBER_WORDS = {word: number for number, words in UNITS.items() for word in words.split()}
+# What the model writes as evidence when it found none.
+NO_EVIDENCE = {"", "none", "no evidence", "لا يوجد", "لا شيء"}
 
 
 class Sentence(Strict):
@@ -101,19 +78,6 @@ class Model(Protocol):
 Answerer = Callable[[str], Result]
 
 
-def numbers(text: str) -> set[int]:
-    """Numbers written as digits (Western or Arabic) or as common words. "One" is left out,
-    because it is often not a number."""
-    words = normalise(text).split()
-    found = {int(digits) for word in words for digits in re.findall(r"\d+", word)}
-    for word in words:
-        # In Arabic "and" is written onto the next word: وثلاثين
-        number = NUMBER_WORDS.get(word) or NUMBER_WORDS.get(word.removeprefix("و"))
-        if number:
-            found.add(number)
-    return found
-
-
 def shown(passage: Passage) -> str:
     """A passage as the model sees it."""
     return f"Article {passage.article_number}: {passage.article_title}\n{passage.text}"
@@ -128,24 +92,16 @@ def find_problem(answer: ModelAnswer, passages: Sequence[Passage], language: Lan
             return f"No passage is given for: {sentence.text}"
         if not all(1 <= number <= len(passages) for number in sentence.passages):
             return f"Passage numbers must be between 1 and {len(passages)}."
-        cited = " ".join(shown(passages[number - 1]) for number in sentence.passages)
-        unknown = numbers(sentence.text) - numbers(cited)
+        cited = [passages[number - 1] for number in sentence.passages]
+        unknown = unsupported(sentence.text, [(p.article_number, p.text) for p in cited])
         if unknown:
-            listed = ", ".join(map(str, sorted(unknown)))
-            return f"These numbers are not in the passages given for the sentence: {listed}."
+            return (
+                "These numbers are not in the passages given for the sentence: "
+                f"{', '.join(unknown)}. Write the answer again without these numbers."
+            )
         if question_language(sentence.text) != language:
             return f"Write in {LANGUAGE_NAMES[language]}."
     return ""
-
-
-def explains_scope(answer: ModelAnswer, passages: Sequence[Passage]) -> bool:
-    """Whether it answers from the article on who is covered, as in "Does this cover maids?"."""
-    cited = {n for sentence in answer.sentences for n in sentence.passages}
-    return not answer.refused and any(
-        article(passage) == SCOPE_ARTICLE
-        for n, passage in enumerate(passages, start=1)
-        if n in cited
-    )
 
 
 def load_scope(language: Language) -> Passage:
@@ -225,10 +181,10 @@ def make_answerer(
             except ValidationError:
                 problem = "The reply is not JSON in the requested form."
             else:
-                if parsed.excluded_group != "none" and not explains_scope(parsed, passages):
+                if parsed.excluded_group != "none":
                     text = EXCLUDED[language][parsed.excluded_group]
                     return result("refused", [Sentence(text=text, passages=[scope_number])])
-                if parsed.refused:
+                if parsed.refused or parsed.evidence.strip(" .").lower() in NO_EVIDENCE:
                     return result("refused", [])
                 problem = find_problem(parsed, passages, language)
                 if not problem:
@@ -236,7 +192,7 @@ def make_answerer(
             problems.append(problem)
             messages += [
                 {"role": "assistant", "content": text},
-                {"role": "user", "content": f"Rejected. {problem} Send the corrected JSON."},
+                {"role": "user", "content": f"Rejected. Send the corrected JSON. {problem}"},
             ]
         return result("refused", [])
 
