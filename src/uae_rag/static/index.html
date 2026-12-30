@@ -27,6 +27,7 @@
   h2 { font-size: 1.1rem; margin: 0 0 8px; overflow-wrap: anywhere; }
   .answer p { margin: 0 0 8px; }
   .mark { color: var(--main); font-weight: 600; white-space: nowrap; }
+  .warning { border: 2px solid var(--wait); border-radius: 8px; padding: 8px 12px; }
   .status { color: var(--wait); font-weight: 600; }
   #error { color: var(--bad); font-weight: 600; }
   details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
@@ -63,6 +64,9 @@ const TEXT = {
     refused: "I can't answer this from the labour law and its executive regulations.",
     search_only: "Search results only, not an answer. The AI model is not running, so these are the passages that match best.",
     documents: { "decree-law-33-2021": "Labour law", "cabinet-resolution-1-2022": "Executive regulations" },
+    differ: "The official Arabic and English texts differ here. Check with the ministry before you rely on this.",
+    invalid: "Write a question of up to 500 characters.", busy: "Too many questions are waiting. Try again soon.",
+    failed: "Something went wrong. Check that the program is still running, then try again.",
     sources: "Sources", article: "Article", page: "PDF page", open: "Open the official PDF", seconds: "seconds",
     examples: ["Do we work shorter hours in Ramadan?", "I live in a company room and I just finished my job. When do I have to move out?",
       "My residence visa was cancelled. How many days can I stay in the UAE?"],
@@ -75,6 +79,9 @@ const TEXT = {
     refused: "لا أستطيع الإجابة عن هذا السؤال من قانون العمل ولائحته التنفيذية.",
     search_only: "نتائج بحث فقط وليست إجابة. نموذج الذكاء الاصطناعي لا يعمل، وهذه أقرب النصوص إلى سؤالك.",
     documents: { "decree-law-33-2021": "قانون العمل", "cabinet-resolution-1-2022": "اللائحة التنفيذية" },
+    differ: "النصان الرسميان العربي والإنجليزي مختلفان هنا. تأكد من الوزارة قبل الاعتماد على هذه الإجابة.",
+    invalid: "اكتب سؤالاً لا يزيد على 500 حرف.", busy: "أسئلة كثيرة في الانتظار. حاول بعد قليل.",
+    failed: "حدث خطأ. تأكد أن البرنامج ما زال يعمل ثم حاول مرة أخرى.",
     sources: "المصادر", article: "المادة", page: "صفحة الملف", open: "افتح الملف الرسمي", seconds: "ثانية",
     examples: ["هل يقل الدوام في رمضان؟", "إذا جاء العيد وأنا في إجازتي السنوية، هل تروح أيام العيد من رصيدي؟",
       "كم غرامة التأخير عن كل يوم بعد انتهاء الإقامة؟"],
@@ -119,11 +126,17 @@ function draw(question, reply) {
     const line = add(answer, "p", sentence.text + " ");
     add(line, "span", sentence.sources.map(n => `[${n}]`).join(" "), "mark");
   }
+  for (const source of reply.sources.filter(source => source.warning)) {
+    const warning = add(answer, "p", "", "warning");
+    add(warning, "strong", `${text.differ} `);
+    add(warning, "span", `[${source.number}] ${source.warning}`);
+  }
   if (reply.sources.length) add(box, "h2", text.sources);
   for (const source of reply.sources) {
     const details = add(box, "details");
-    add(details, "summary", `[${source.number}] ${text.documents[source.document_id]}, ${text.article} ${source.article_number}: ${source.article_title}`);
+    add(details, "summary", `[${source.number}] ${text.documents[source.document_id]}, ${text.article} ${source.article_number}: ${source.article_title}${source.warning ? " ⚠" : ""}`);
     add(details, "p", source.document, "small");
+    if (source.warning) add(details, "p", source.warning, "warning");
     add(details, "p", source.text, "original");
     const link = add(add(details, "p", "", "small"), "a", `${text.open} (${text.page} ${source.pages.join(", ")})`);
     link.href = source.url;
@@ -142,16 +155,19 @@ $("form").onsubmit = async event => {
   if (!question || $("send").disabled) return;
   $("error").textContent = "";
   $("send").disabled = true;
-  $("progress").textContent = TEXT[document.documentElement.lang].thinking;
+  const text = TEXT[document.documentElement.lang];
+  $("progress").textContent = text.thinking;
   try {
     const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }) });
-    const reply = await response.json();
-    if (!response.ok) throw new Error(reply.detail);
-    draw(question, reply);
+    if (!response.ok) {
+      $("error").textContent = { 422: text.invalid, 429: text.busy }[response.status] ?? text.failed;
+      return;
+    }
+    draw(question, await response.json());
     $("question").value = "";
-  } catch (error) {
-    $("error").textContent = error.message;
+  } catch {
+    $("error").textContent = text.failed;
   } finally {
     $("send").disabled = false;
     $("progress").textContent = "";

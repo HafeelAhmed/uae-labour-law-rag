@@ -21,7 +21,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from uae_rag.answer import Answerer, Result, load_scope, make_answerer
 from uae_rag.index import IndexNotReadyError
 from uae_rag.layout import Language
-from uae_rag.models import PASSAGES, Document, Strict, load_sources
+from uae_rag.models import PASSAGES, Document, Strict, load_differences, load_sources
 from uae_rag.ollama import ModelNotInstalledError, ModelUnavailableError, OllamaClient
 from uae_rag.search import load_search
 from uae_rag.settings import load_prompt, load_settings
@@ -63,6 +63,7 @@ class Source(Strict):
     pages: list[int]
     text: str
     url: str
+    warning: str | None  # set if the official Arabic and English texts differ here
 
 
 class Reply(Strict):
@@ -80,9 +81,11 @@ def to_reply(result: Result, documents: Sequence[Document], seconds: float) -> R
     else:
         used = list(dict.fromkeys(n for s in result.sentences for n in s.passages))
     titles = {d.id: d.title_ar if result.language == "ar" else d.title_en for d in documents}
+    differences = {(d.document_id, d.article_number): d for d in load_differences()}
     sources = []
     for number, old in enumerate(used, start=1):
         passage = result.passages[old - 1]
+        difference = differences.get((passage.document_id, passage.article_number))
         sources.append(
             Source(
                 number=number,
@@ -93,6 +96,7 @@ def to_reply(result: Result, documents: Sequence[Document], seconds: float) -> R
                 pages=passage.pages,
                 text=passage.text,
                 url=f"{passage.source_url}#page={passage.pages[0]}",
+                warning=getattr(difference, result.language) if difference else None,
             )
         )
     return Reply(

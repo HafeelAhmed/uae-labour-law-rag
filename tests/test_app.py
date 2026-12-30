@@ -10,7 +10,7 @@ from uae_rag import app as app_module
 from uae_rag.answer import Result, Sentence
 from uae_rag.app import MAX_WAITING, create_app
 from uae_rag.index import IndexNotReadyError
-from uae_rag.models import Passage, load_sources
+from uae_rag.models import Passage, load_differences, load_sources
 
 PASSAGES = [
     Passage(
@@ -53,6 +53,22 @@ def test_only_cited_passages_are_shown_and_renumbered() -> None:
 def test_page_has_a_short_name_for_every_document() -> None:
     page = app_module.PAGE.read_text(encoding="utf-8")
     assert all(page.count(f'"{document.id}": ') == 2 for document in load_sources().documents)
+
+
+def test_sources_whose_two_official_texts_differ_have_a_warning() -> None:
+    changed = PASSAGES[0].model_copy(update={"article_number": 39})
+    result = ANSWERED.model_copy(update={"passages": [changed, *PASSAGES[1:]]})
+    reply = client(result).post("/api/ask", json={"question": "Penalty?"}).json()
+    warnings = {s["article_number"]: s["warning"] for s in reply["sources"]}
+    assert "not more than" in warnings[39]
+    assert warnings[3] is None
+
+
+def test_every_recorded_difference_is_an_article_of_a_known_document() -> None:
+    articles = {d.id: d.articles for d in load_sources().documents}
+    differences = load_differences()
+    assert len(differences) == 4
+    assert all(1 <= d.article_number <= articles[d.document_id] for d in differences)
 
 
 def test_search_only_shows_every_passage() -> None:
