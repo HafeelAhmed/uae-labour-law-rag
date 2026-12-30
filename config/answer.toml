@@ -1,0 +1,21 @@
+# Settings for the answers. The model runs on this computer through Ollama, so it is free.
+base_url = "http://127.0.0.1:11434"
+model = "qwen3.5:4b"
+prompt = "answer-v1.md"
+# How passages are found: "bm25", "embedding" or "hybrid".
+search = "hybrid"
+# Passages given to the model, plus Article 3 (who the law covers) if it was not found.
+passages = 6
+# Tries per question. After that the system refuses.
+attempts = 3
+temperature = 0.0
+seed = 7
+# Room for 7 passages, the question, 3 tries and their output. Longer text would be cut without warning.
+context_tokens = 8192
+max_output_tokens = 500
+# Model layers on the graphics card; 99 means all of them, 0 means processor only (slower).
+gpu_layers = 99
+cpu_threads = 4
+timeout_seconds = 180
+# Extra tries when Ollama itself fails.
+retries = 1
