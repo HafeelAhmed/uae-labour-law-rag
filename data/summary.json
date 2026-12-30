@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "passages": 285,
+  "documents": {
+    "decree-law-33-2021": {
+      "expected_articles": 74,
+      "en": {
+        "articles": 74,
+        "missing_articles": [],
+        "passages": 96,
+        "words": 12643,
+        "longest_passage_words": 275
+      },
+      "ar": {
+        "articles": 74,
+        "missing_articles": [],
+        "passages": 86,
+        "words": 9516,
+        "longest_passage_words": 248
+      },
+      "only_in_english": [],
+      "only_in_arabic": []
+    },
+    "cabinet-resolution-1-2022": {
+      "expected_articles": 39,
+      "en": {
+        "articles": 39,
+        "missing_articles": [],
+        "passages": 55,
+        "words": 8080,
+        "longest_passage_words": 250
+      },
+      "ar": {
+        "articles": 39,
+        "missing_articles": [],
+        "passages": 48,
+        "words": 6066,
+        "longest_passage_words": 245
+      },
+      "only_in_english": [],
+      "only_in_arabic": []
+    }
+  },
+  "sha256": {
+    "passages.jsonl": "a1a7d65830a8106297480ea6d27e8f182d356df6e8a4b5bc22bb89c274866667",
+    "mohre-labour-law-en.pdf": "db64033dcaefdd8981e7ab2f4e121f22614790ee56edc44f4e1130dda1d833b6",
+    "mohre-labour-law-ar.pdf": "b02030b1a0cbbe9a4f36b499985008d1ee059222549ddf876d0a62341297f31b"
+  }
+}
