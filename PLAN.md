@@ -22,7 +22,7 @@ Plain keyword search (BM25).
 - Wrong refusals on answerable questions
 - All results split by Arabic and English
 
-Evaluation set: 100 questions, 20 of them unanswerable from the documents. They are drafts: not written or checked by
+Evaluation set: 140 questions, 30 of them unanswerable from the documents. They are drafts: not written or checked by
 Hafeel yet. Until that is done, all scores are provisional.
 
 Results come only from the evaluation script and are saved in `results/`.

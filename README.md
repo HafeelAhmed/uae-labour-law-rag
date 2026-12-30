@@ -14,31 +14,48 @@ memory sounds sure even when it is wrong, and the reader cannot check it.
 ![A question, its answer and the article it came from](docs/demo.png)
 
 ## Results
-100 questions were **drafted for this project. They are not written or checked by Hafeel yet**, so read the scores as a
-first measurement. 30 questions were used to choose settings (tuning). The 70 below were used once per method, at the end:
-56 that the documents answer and 14 that they do not. Brackets hold the 95% interval: with so few questions, the true
-value can be anywhere in that range.
+The 140 questions were **drafted for this project. They are not written or checked by Hafeel yet**, so read the scores as
+a first measurement. 30 were used to choose settings (tuning) and 70 for a first test. The last 40, "final", were written
+after an independent review of the project. The developer did not read them until the code was fixed and committed.
+Brackets hold the 95% interval: with so few questions, the true value can be anywhere in that range.
 
-**Answers** (`results/answers-<method>-test.json`)
+**Main result: the 40 final questions**, 30 that the documents answer and 10 that they do not
+(`results/answers-<method>-final.json`)
 
 | Search method | Questions | Accurate | Right source | Refused when it should | Refused by mistake |
 |---|---|---|---|---|---|
-| Keywords, BM25 (baseline) | All | 31 of 56: 0.55 (0.42-0.68) | 36 of 43: 0.84 (0.70-0.92) | 12 of 14: 0.86 (0.60-0.96) | 13 of 56: 0.23 (0.14-0.36) |
-| Keywords, BM25 (baseline) | Arabic | 18 of 28: 0.64 (0.46-0.79) | 20 of 25: 0.80 (0.61-0.91) | 6 of 7: 0.86 (0.49-0.97) | 3 of 28: 0.11 (0.04-0.27) |
-| Keywords, BM25 (baseline) | English | 13 of 28: 0.46 (0.30-0.64) | 16 of 18: 0.89 (0.67-0.97) | 6 of 7: 0.86 (0.49-0.97) | 10 of 28: 0.36 (0.21-0.54) |
-| **Embeddings (used by the app)** | All | 42 of 56: 0.75 (0.62-0.84) | 47 of 48: 0.98 (0.89-1.00) | 13 of 14: 0.93 (0.69-0.99) | 8 of 56: 0.14 (0.07-0.26) |
-| **Embeddings (used by the app)** | Arabic | 21 of 28: 0.75 (0.57-0.87) | 23 of 24: 0.96 (0.80-0.99) | 6 of 7: 0.86 (0.49-0.97) | 4 of 28: 0.14 (0.06-0.31) |
-| **Embeddings (used by the app)** | English | 21 of 28: 0.75 (0.57-0.87) | 24 of 24: 1.00 (0.86-1.00) | 7 of 7: 1.00 (0.65-1.00) | 4 of 28: 0.14 (0.06-0.31) |
+| Keywords, BM25 (baseline) | All | 21 of 30: 0.70 (0.52-0.83) | 22 of 23: 0.96 (0.79-0.99) | 10 of 10: 1.00 (0.72-1.00) | 7 of 30: 0.23 (0.12-0.41) |
+| Keywords, BM25 (baseline) | Arabic | 15 of 15: 1.00 (0.80-1.00) | 14 of 15: 0.93 (0.70-0.99) | 5 of 5: 1.00 (0.57-1.00) | 0 of 15: 0.00 (0.00-0.20) |
+| Keywords, BM25 (baseline) | English | 6 of 15: 0.40 (0.20-0.64) | 8 of 8: 1.00 (0.68-1.00) | 5 of 5: 1.00 (0.57-1.00) | 7 of 15: 0.47 (0.25-0.70) |
+| **Embeddings (used by the app)** | All | 25 of 30: 0.83 (0.66-0.93) | 23 of 27: 0.85 (0.68-0.94) | 8 of 10: 0.80 (0.49-0.94) | 3 of 30: 0.10 (0.03-0.26) |
+| **Embeddings (used by the app)** | Arabic | 14 of 15: 0.93 (0.70-0.99) | 11 of 15: 0.73 (0.48-0.89) | 4 of 5: 0.80 (0.38-0.96) | 0 of 15: 0.00 (0.00-0.20) |
+| **Embeddings (used by the app)** | English | 11 of 15: 0.73 (0.48-0.89) | 12 of 12: 1.00 (0.76-1.00) | 4 of 5: 0.80 (0.38-0.96) | 3 of 15: 0.20 (0.07-0.45) |
 
 - **Accurate**: has every key fact of the reference answer. **Right source**: of the answers given, every cited article is
-  an accepted one. **Refused when it should**: of the 14 questions without an answer. **Refused by mistake**: of the 56 with
+  an accepted one. **Refused when it should**: of the 10 questions without an answer. **Refused by mistake**: of the 30 with
   one. Exact definitions: [evaluation/README.md](evaluation/README.md).
-- Median time per answer: 5.8 seconds, longest 16, on an AMD RX 6600M graphics card. An answer costs nothing.
-- **Read by hand:** the score only looks for facts in the text. The developer of this project read the 42 answers that
-  counted as accurate with embedding search. Two are wrong (`ar-05` says the opposite, `en-11` garbles "one month before").
-  One answer that counted as wrong is right (`en-33`).
+- **What it shows:** embeddings gave more accurate answers, but BM25 was better at refusing and was ahead in Arabic. The
+  intervals overlap, so these 40 questions do not prove that either method is better.
+- Median time per answer: 6.2 seconds, longest 13, on an AMD RX 6600M graphics card. An answer costs nothing.
+- **Read by hand:** the score only looks for facts in the text. The developer read the 30 answerable questions for
+  embeddings. Three answers that counted as accurate are wrong (`ar-51`, `ar-53`, `ar-64`), and two that counted as wrong
+  are right (`en-55`, `en-58`). That makes 24 of 30.
 
-**Search only**: share of the 56 questions with a correct article in the first 5 passages (`results/search-<method>-test.json`)
+**The first 70 test questions, before and after the review**
+
+| Search method | Version | Accurate | Right source | Refused when it should | Refused by mistake |
+|---|---|---|---|---|---|
+| Keywords, BM25 (baseline) | Before the review | 31 of 56 | 36 of 43 | 12 of 14 | 13 of 56 |
+| Keywords, BM25 (baseline) | After | 29 of 56 | 34 of 41 | 12 of 14 | 15 of 56 |
+| **Embeddings (used by the app)** | Before the review | 42 of 56 | 47 of 48 | 13 of 14 | 8 of 56 |
+| **Embeddings (used by the app)** | After | 40 of 56 | 45 of 46 | 13 of 14 | 10 of 56 |
+
+The review found holes in the checks, and that led to the changes, not these scores. The scores went down. With embeddings,
+two answers were lost: the model wrote 50 days instead of 45 for maternity leave and the stricter number check stopped it
+(`ar-02`), and "does this law cover my maid?" now gets the fixed text, which counts as a refusal (`ar-12`).
+These questions had been seen before the changes, so the final questions are the fairer measure.
+
+**Search only**, first test questions: share of the 56 questions with a correct article in the first 5 passages (`results/search-<method>-test.json`)
 
 | Search method | All | Arabic (n=28) | English (n=28) |
 |---|---|---|---|
@@ -49,22 +66,20 @@ value can be anywhere in that range.
 **Why embeddings:** the method was chosen on the tuning questions only, by scoring full answers. Embeddings and hybrid tied:
 both gave 21 of 24 accurate answers and 5 of 6 right refusals (hybrid cited the right source once more, 23 against 22).
 BM25 gave 18 of 24 and 5 of 6. A tie goes to the simpler method. 24 questions cannot separate methods that are this close.
+The search scores on the test questions, where embeddings were ahead of hybrid, already existed when the tie was broken.
+The rule for a tie was set before the tie was known, but the choice was not made blind.
 Five wordings of the prompt and one model setting were also tried on the tuning questions.
 
 ## Failure examples
-From the test questions, with embedding search:
+With embedding search, from the final questions and the first test:
 
 | Question | What happened | Why |
 |---|---|---|
-| My father passed away. How many paid days off? (`en-18`) | Said five days. The law gives five for a husband or wife and three for a parent | The right article was cited, but the model took the wrong line. **No check in the code can see this** |
-| My court claim is 300,000 dirhams. What are the fees? (`ar-45`) | Said claims are free of fees, up to 100,000 | It should have refused: the fee for larger claims is not in the documents |
-| My son is 14 and wants to work in summer. Can he? (`ar-14`) | Refused, although the law answers it | The model repeated "14" from the question. The number check rejects any number that is not in the article, also a harmless one. `en-32` failed the same way |
-| My manager took my passport. Is that allowed? (`en-09`) | Refused, although the law answers it | The right article was given to the model, which did not see that it answers the question |
-
-Of the 14 answerable questions that failed, search missed the right article in 6. In the other 8 the model had it.
-
-The number check could accept numbers from the question. That was left alone: the test questions showed it, and
-changing the system after seeing them would make the scores above untrue. It needs new questions first.
+| My contract ended during probation. Can they use the non-compete against me? (`ar-64`) | Said the non-compete can apply. The law exempts this worker | The exemption was in an article it was given, but it used the general rule. **No check in the code can see this** |
+| My father passed away. How many paid days off? (`en-18`) | Said five days. The law gives five for a husband or wife and three for a parent | Right article, wrong line. No check can see this either |
+| I am an Emirati in a private company. How is my gratuity worked out? (`ar-26`) | Gave the formula for foreign workers. The law sends citizens to the pension rules | The article holds both rules and the model took the wrong one |
+| I am an Emirati. What share of my wage goes to my pension? (`ar-67`) | Answered "the share that the law sets" | It should have refused: the number is not in the documents |
+| My son is 17. How many hours a day may he work? (`en-57`) | Refused, although the law answers it | The model kept repeating "17" from the question. The number check needs every number to be in the article. If numbers from the question were allowed, "Is it 45 days?" could be answered "Yes, 45 days" |
 
 ## How it works
 This design is called RAG, retrieval-augmented generation: first **find** the right text, then let a language model **write**
@@ -91,12 +106,19 @@ flowchart TD
    copy the words that answer the question. If there are none, it refuses.
 4. **Checks in code**, because a small model makes mistakes:
    - every sentence needs a passage number, and only passages the model was given count
-   - every number in a sentence must be in the passage it cites
+   - every number in a sentence, with its unit (days, months, dirhams and so on), must be in the text of the passage it
+     cites. Article and clause numbers do not count
+   - an answer without evidence becomes a refusal
+
+   These checks compare numbers, not meaning. "They do **not** have to pay within 14 days" would pass, and so would a right
+   number taken from the wrong line. That is why the original article is always shown.
    - the answer must be in the language of the question
 5. **Sources.** The model writes only sentences and passage numbers. Article numbers, pages, links and the original text come
    from the stored data, so a source cannot be made up.
 6. **People the law excludes** (domestic workers, government staff, armed forces and police): the model only names the group.
-   The sentence they see is fixed text with Article 3 as its source, and it counts as a refusal.
+   The sentence they see is always fixed text with Article 3 as its source, and it counts as a refusal.
+7. **Two official texts that disagree.** In four articles the Arabic and English versions say different things. The app shows
+   a warning with both versions. The list is in [docs/DATA.md](docs/DATA.md).
 
 The question and the passages are treated as data. The model has no tools, so the worst a hidden instruction can do is a
 bad answer. Four such questions were tried by hand and none was obeyed; that is a small check, not proof.
@@ -124,7 +146,13 @@ Tested on Windows 11 only. You need:
 - about 3 GB of free memory. Scores were measured on a graphics card with 8 GB; without one it works but is slower
   (not measured)
 
-In PowerShell, in this folder:
+Get the folder and open PowerShell in it:
+1. If you received a ZIP file, right-click it and choose "Extract All". If you received a link to a Git repository, run
+   `git clone <link>` instead.
+2. Open the extracted folder in File Explorer, the one that holds this `README.md`.
+3. Click the address bar at the top, type `powershell` and press Enter. A window opens that is already in the right folder.
+
+Type these commands there, one at a time:
 
 ```
 uv sync                              # install, and build the C++ part
@@ -143,7 +171,7 @@ ollama pull qwen3.5:4b               # get the language model (3.3 GB); Ollama m
    ollama serve
    ```
    Reason: without the first two lines it grew to more than 6 GB of memory after about 20 questions. With them it stayed
-   below 3 GB through more than 300 questions.
+   below 3 GB through more than 600 questions.
 3. In a second window, in this folder:
    ```
    uv run python -m uae_rag.app
@@ -162,14 +190,16 @@ uv run python -m uae_rag.run_answers --split tuning                    # method 
 uv run python -m uae_rag.run_answers --split tuning --method bm25      # the baseline
 uv run python -m uae_rag.evaluate_search --method embedding --split tuning
 ```
-A stopped run continues where it was. Choose settings with `tuning` only, and use `test` once at the end.
+A stopped run continues where it was. Choose settings with `tuning` only, and use new questions for a new final score.
 
 Checks used in development: `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`,
 `uv run mypy src tests`. They need neither Ollama nor the PDFs.
 
 ## Limitations
-- Not legal advice. About a quarter of the answerable test questions did not get an accurate answer. Always open the source.
-- A wrong answer can have the right article under it, as in the first failure example.
+- Not legal advice. About one in five answerable final questions did not get a right answer. Always open the source.
+- A wrong answer can have the right article under it, as in the first failure example. No check here understands "not".
+- In four articles the official Arabic and English texts disagree (labour law 39, 42 and 54, resolution 12). The app warns
+  about them but cannot say which text is right.
 - Only two documents: the labour law (Federal Decree-Law 33 of 2021) and its executive regulations (Cabinet Resolution 1
   of 2022). No visas, no unemployment insurance, no rules of single free zones.
 - The amendment announced on 17 December 2026 is missing, because its official text was not found. The subjects it
