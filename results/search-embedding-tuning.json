@@ -1,0 +1,458 @@
+{
+  "format_version": 1,
+  "created": "2026-12-30T12:04:24+00:00",
+  "questions_status": "Drafted for this project. Not written or checked by Hafeel yet.",
+  "settings": {
+    "method": "embedding",
+    "split": "tuning",
+    "limit": 5
+  },
+  "sha256": {
+    "passages.jsonl": "a1a7d65830a8106297480ea6d27e8f182d356df6e8a4b5bc22bb89c274866667",
+    "questions.jsonl": "4555ac28ccf1bd23086ab20c893bc9daccc5c4bcf812d46d56029c7487b46f0f"
+  },
+  "git_commit": "8c18b0dc472e6bcff7302e0c4d0cdb699fdd6bbb",
+  "uncommitted_changes": false,
+  "metrics": {
+    "all": {
+      "n": 24,
+      "hit_rate": {
+        "1": {
+          "n": 24,
+          "hits": 20,
+          "rate": 0.8333333333333334,
+          "low": 0.6414692917870997,
+          "high": 0.9332132371786819
+        },
+        "3": {
+          "n": 24,
+          "hits": 21,
+          "rate": 0.875,
+          "low": 0.6899611855484453,
+          "high": 0.9565566595380588
+        },
+        "5": {
+          "n": 24,
+          "hits": 22,
+          "rate": 0.9166666666666666,
+          "low": 0.7415119762950233,
+          "high": 0.9768411849122034
+        }
+      },
+      "same_language_hit_rate": {
+        "1": {
+          "n": 24,
+          "hits": 20,
+          "rate": 0.8333333333333334,
+          "low": 0.6414692917870997,
+          "high": 0.9332132371786819
+        },
+        "3": {
+          "n": 24,
+          "hits": 21,
+          "rate": 0.875,
+          "low": 0.6899611855484453,
+          "high": 0.9565566595380588
+        },
+        "5": {
+          "n": 24,
+          "hits": 22,
+          "rate": 0.9166666666666666,
+          "low": 0.7415119762950233,
+          "high": 0.9768411849122034
+        }
+      },
+      "mrr_at_5": 0.8645833333333334
+    },
+    "ar": {
+      "n": 12,
+      "hit_rate": {
+        "1": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        },
+        "3": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        },
+        "5": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        }
+      },
+      "same_language_hit_rate": {
+        "1": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        },
+        "3": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        },
+        "5": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        }
+      },
+      "mrr_at_5": 0.8333333333333334
+    },
+    "en": {
+      "n": 12,
+      "hit_rate": {
+        "1": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        },
+        "3": {
+          "n": 12,
+          "hits": 11,
+          "rate": 0.9166666666666666,
+          "low": 0.6461200862787544,
+          "high": 0.9851349057603305
+        },
+        "5": {
+          "n": 12,
+          "hits": 12,
+          "rate": 1.0,
+          "low": 0.7575059904469021,
+          "high": 1.0
+        }
+      },
+      "same_language_hit_rate": {
+        "1": {
+          "n": 12,
+          "hits": 10,
+          "rate": 0.8333333333333334,
+          "low": 0.5519691353881888,
+          "high": 0.9530348582430792
+        },
+        "3": {
+          "n": 12,
+          "hits": 11,
+          "rate": 0.9166666666666666,
+          "low": 0.6461200862787544,
+          "high": 0.9851349057603305
+        },
+        "5": {
+          "n": 12,
+          "hits": 12,
+          "rate": 1.0,
+          "low": 0.7575059904469021,
+          "high": 1.0
+        }
+      },
+      "mrr_at_5": 0.8958333333333334
+    }
+  },
+  "questions": [
+    {
+      "id": "en-03",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/31/1",
+        "decree-law-33-2021/en/32/1",
+        "decree-law-33-2021/en/29/1",
+        "cabinet-resolution-1-2022/en/19/1",
+        "cabinet-resolution-1-2022/en/20/1"
+      ]
+    },
+    {
+      "id": "ar-03",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/ar/31/1",
+        "decree-law-33-2021/ar/29/1",
+        "decree-law-33-2021/ar/30/1",
+        "decree-law-33-2021/ar/29/2",
+        "cabinet-resolution-1-2022/ar/18/1"
+      ]
+    },
+    {
+      "id": "en-06",
+      "rank": 2,
+      "same_language_rank": 2,
+      "found": [
+        "decree-law-33-2021/en/17/1",
+        "cabinet-resolution-1-2022/en/15/1",
+        "decree-law-33-2021/en/19/1",
+        "decree-law-33-2021/en/18/1",
+        "decree-law-33-2021/en/4/1"
+      ]
+    },
+    {
+      "id": "ar-06",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "cabinet-resolution-1-2022/ar/15/1",
+        "decree-law-33-2021/ar/17/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/19/1",
+        "decree-law-33-2021/ar/30/1"
+      ]
+    },
+    {
+      "id": "en-14",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/18/1",
+        "decree-law-33-2021/en/30/3",
+        "cabinet-resolution-1-2022/en/15/1",
+        "cabinet-resolution-1-2022/en/18/1",
+        "decree-law-33-2021/en/54/2"
+      ]
+    },
+    {
+      "id": "en-24",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/44/1",
+        "decree-law-33-2021/en/44/2",
+        "decree-law-33-2021/en/45/1",
+        "decree-law-33-2021/en/54/1",
+        "decree-law-33-2021/en/54/2"
+      ]
+    },
+    {
+      "id": "en-25",
+      "rank": 4,
+      "same_language_rank": 4,
+      "found": [
+        "cabinet-resolution-1-2022/en/24/2",
+        "decree-law-33-2021/en/54/2",
+        "cabinet-resolution-1-2022/en/28/1",
+        "decree-law-33-2021/en/45/1",
+        "decree-law-33-2021/en/44/1"
+      ]
+    },
+    {
+      "id": "en-26",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/54/2",
+        "cabinet-resolution-1-2022/en/32/1",
+        "cabinet-resolution-1-2022/en/31/1",
+        "decree-law-33-2021/en/54/1",
+        "decree-law-33-2021/en/60/2"
+      ]
+    },
+    {
+      "id": "en-28",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/55/1",
+        "decree-law-33-2021/en/60/2",
+        "decree-law-33-2021/en/54/2",
+        "cabinet-resolution-1-2022/en/31/1",
+        "decree-law-33-2021/en/47/1"
+      ]
+    },
+    {
+      "id": "en-29",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/37/1",
+        "cabinet-resolution-1-2022/en/23/1",
+        "cabinet-resolution-1-2022/en/29/1",
+        "decree-law-33-2021/en/54/2",
+        "decree-law-33-2021/en/37/2"
+      ]
+    },
+    {
+      "id": "en-35",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/16/2",
+        "decree-law-33-2021/en/49/1",
+        "decree-law-33-2021/en/9/1",
+        "decree-law-33-2021/en/54/2",
+        "cabinet-resolution-1-2022/en/28/1"
+      ]
+    },
+    {
+      "id": "en-37",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/en/43/2",
+        "decree-law-33-2021/en/43/1",
+        "decree-law-33-2021/en/65/2",
+        "decree-law-33-2021/en/35/1",
+        "decree-law-33-2021/en/49/1"
+      ]
+    },
+    {
+      "id": "en-38",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "cabinet-resolution-1-2022/en/30/1",
+        "decree-law-33-2021/en/51/1",
+        "cabinet-resolution-1-2022/en/29/1",
+        "decree-law-33-2021/en/43/2",
+        "cabinet-resolution-1-2022/en/18/1"
+      ]
+    },
+    {
+      "id": "en-40",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "cabinet-resolution-1-2022/en/9/2",
+        "decree-law-33-2021/en/54/2",
+        "decree-law-33-2021/en/60/2",
+        "decree-law-33-2021/en/54/1",
+        "cabinet-resolution-1-2022/en/9/3"
+      ]
+    },
+    {
+      "id": "ar-11",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "cabinet-resolution-1-2022/ar/15/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/1/2",
+        "decree-law-33-2021/ar/29/1",
+        "decree-law-33-2021/ar/17/1"
+      ]
+    },
+    {
+      "id": "ar-18",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/ar/31/1",
+        "decree-law-33-2021/ar/30/1",
+        "decree-law-33-2021/ar/9/1",
+        "cabinet-resolution-1-2022/ar/15/1",
+        "decree-law-33-2021/ar/1/2"
+      ]
+    },
+    {
+      "id": "ar-22",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/ar/29/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/29/2",
+        "decree-law-33-2021/ar/30/1",
+        "decree-law-33-2021/ar/31/1"
+      ]
+    },
+    {
+      "id": "ar-23",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/ar/29/1",
+        "decree-law-33-2021/ar/28/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/30/1",
+        "decree-law-33-2021/ar/37/1"
+      ]
+    },
+    {
+      "id": "ar-25",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/ar/51/1",
+        "cabinet-resolution-1-2022/ar/30/1",
+        "cabinet-resolution-1-2022/ar/29/1",
+        "decree-law-33-2021/ar/52/1",
+        "decree-law-33-2021/ar/30/1"
+      ]
+    },
+    {
+      "id": "ar-29",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "decree-law-33-2021/ar/15/1",
+        "decree-law-33-2021/ar/37/1",
+        "decree-law-33-2021/ar/32/1",
+        "decree-law-33-2021/ar/30/1",
+        "cabinet-resolution-1-2022/ar/15/1"
+      ]
+    },
+    {
+      "id": "ar-30",
+      "rank": null,
+      "same_language_rank": null,
+      "found": [
+        "decree-law-33-2021/ar/54/1",
+        "decree-law-33-2021/ar/44/1",
+        "decree-law-33-2021/ar/54/2",
+        "cabinet-resolution-1-2022/ar/33/1",
+        "decree-law-33-2021/ar/39/1"
+      ]
+    },
+    {
+      "id": "ar-34",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "cabinet-resolution-1-2022/ar/14/1",
+        "cabinet-resolution-1-2022/ar/24/1",
+        "decree-law-33-2021/ar/39/1",
+        "decree-law-33-2021/ar/13/1",
+        "cabinet-resolution-1-2022/ar/29/1"
+      ]
+    },
+    {
+      "id": "ar-38",
+      "rank": null,
+      "same_language_rank": null,
+      "found": [
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/23/1",
+        "cabinet-resolution-1-2022/ar/15/1",
+        "decree-law-33-2021/ar/44/2",
+        "decree-law-33-2021/ar/29/1"
+      ]
+    },
+    {
+      "id": "ar-39",
+      "rank": 1,
+      "same_language_rank": 1,
+      "found": [
+        "cabinet-resolution-1-2022/ar/22/1",
+        "cabinet-resolution-1-2022/ar/23/2",
+        "cabinet-resolution-1-2022/ar/22/2",
+        "decree-law-33-2021/ar/66/1",
+        "decree-law-33-2021/ar/13/1"
+      ]
+    }
+  ]
+}
