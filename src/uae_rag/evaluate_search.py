@@ -79,7 +79,7 @@ def score_search(
     return scores, ranked
 
 
-def _git(*arguments: str) -> str:
+def git(*arguments: str) -> str:
     return subprocess.run(  # noqa: S603
         ["git", *arguments],  # noqa: S607
         cwd=ROOT,
@@ -102,9 +102,9 @@ def evaluate(method: str, split: Split, search: Search) -> dict[str, object]:
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in (PASSAGES, QUESTIONS)
         },
-        "git_commit": _git("rev-parse", "HEAD"),
+        "git_commit": git("rev-parse", "HEAD"),
         # Earlier result files do not change the code, so they do not count.
-        "uncommitted_changes": bool(_git("status", "--porcelain", "--", ".", ":(exclude)results")),
+        "uncommitted_changes": bool(git("status", "--porcelain", "--", ".", ":(exclude)results")),
         "metrics": {group: score.model_dump() for group, score in scores.items()},
         "questions": [r.model_dump() for r in ranked],
     }

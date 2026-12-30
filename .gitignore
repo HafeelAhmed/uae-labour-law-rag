@@ -13,3 +13,4 @@ data/raw/
 data/processed/
 models/
 data/index.db*
+/results/*.partial
