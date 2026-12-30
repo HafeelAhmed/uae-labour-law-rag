@@ -5,22 +5,34 @@ description = "Arabic and English RAG over UAE labour rules"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "numpy>=2.6.0",
+    "onnxruntime>=1.32.0",
     "pdfminer-six>=20260107",
     "pydantic>=2.14.4",
+    "tokenizers>=1.0.1",
 ]
 
 [dependency-groups]
 dev = ["mypy", "pytest", "ruff"]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["scikit-build-core>=0.11", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/uae_rag"]
+[tool.scikit-build]
+wheel.packages = ["src/uae_rag"]
+build-dir = "build/{wheel_tag}"
+
+# Rebuild the C++ part when its source changes.
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "CMakeLists.txt" }, { file = "cpp/*" }]
 
 [tool.mypy]
 strict = true
+
+[[tool.mypy.overrides]]
+module = "onnxruntime"
+ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
@@ -30,3 +42,8 @@ select = ["E", "F", "I", "B", "UP", "S", "BLE"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
+
+# On Windows use Visual Studio even when another compiler, such as MSYS2, is first on PATH.
+[[tool.scikit-build.overrides]]
+if.platform-system = "win32"
+cmake.args = ["-G", "Visual Studio 17 2022"]

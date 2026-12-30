@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.21)
+project(uae_rag_keyword LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_package(pybind11 CONFIG REQUIRED)
+pybind11_add_module(_keyword cpp/text.cpp cpp/bm25.cpp cpp/bindings.cpp)
+if(MSVC)
+  target_compile_options(_keyword PRIVATE /W4 /WX /utf-8)
+else()
+  target_compile_options(_keyword PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+install(TARGETS _keyword DESTINATION uae_rag)
