@@ -27,7 +27,7 @@ def fetch(url: str, target: Path, sha256: str) -> bool:
     if found != sha256:
         raise ChecksumError(
             f"{target.name}: expected {sha256[:12]}, got {found[:12]}. "
-            "The ministry may have published a new version; see docs/DATA.md."
+            "The publisher may have changed the file; for the PDFs see docs/DATA.md."
         )
     write_atomic(target, content)
     return True

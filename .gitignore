@@ -12,3 +12,4 @@ dist/
 data/raw/
 data/processed/
 models/
+data/index.db*
