@@ -4,8 +4,8 @@ The only status file for this project.
 
 ## Milestones
 - [x] **1. Collect and clean documents.** Done when Arabic text extracts correctly on a manual sample.
-- [ ] **2. Keyword baseline and evaluation script.** Done when one command prints the scores.
-- [ ] **3. Embedding search.** Done when it is compared with the baseline.
+- [x] **2. Keyword baseline and evaluation script.** Done when one command prints the scores.
+- [x] **3. Embedding search.** Done when it is compared with the baseline.
 - [ ] **4. Answers with citations and refusals.** Done when all metrics are measured.
 - [ ] **5. API, chat page and Docker.** Done when the app starts with one command.
 
