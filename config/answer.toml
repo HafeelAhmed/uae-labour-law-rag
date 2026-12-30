@@ -10,6 +10,8 @@ passages = 6
 attempts = 3
 temperature = 0.0
 seed = 7
+# The model comes with 1.5, which punishes repeating words. That is wrong for copying the text of a law.
+presence_penalty = 0.0
 # Room for 7 passages, the question, 3 tries and their output. Longer text would be cut without warning.
 context_tokens = 8192
 max_output_tokens = 500
