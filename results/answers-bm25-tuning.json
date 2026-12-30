@@ -1,0 +1,1190 @@
+{
+  "format_version": 1,
+  "created": "2026-12-30T13:35:11+00:00",
+  "questions_status": "Drafted for this project. Not written or checked by Hafeel yet.",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "prompt": "answer-v1.md",
+    "search": "bm25",
+    "passages": 6,
+    "attempts": 3,
+    "temperature": 0.0,
+    "seed": 7,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "context_tokens": 8192,
+    "max_output_tokens": 500,
+    "gpu_layers": 99,
+    "cpu_threads": 4,
+    "timeout_seconds": 180.0,
+    "retries": 1,
+    "split": "tuning",
+    "model_digest": "d8b0f5e9760c"
+  },
+  "sha256": {
+    "passages.jsonl": "a1a7d65830a8106297480ea6d27e8f182d356df6e8a4b5bc22bb89c274866667",
+    "questions.jsonl": "13f127e72644d21a74c9a499612b19e97f5e7f406051a6a93c700c57b7a92f53"
+  },
+  "git_commit": "67170327cac4335725f5d9f1262d93a7f638a994",
+  "uncommitted_changes": false,
+  "metrics": {
+    "all": {
+      "answer_accuracy": {
+        "n": 24,
+        "hits": 18,
+        "rate": 0.75,
+        "low": 0.5510055583116656,
+        "high": 0.8800063384126703
+      },
+      "citation_correctness": {
+        "n": 22,
+        "hits": 19,
+        "rate": 0.8636363636363636,
+        "low": 0.6666501265111675,
+        "high": 0.9525099632305449
+      },
+      "refusal_rate": {
+        "n": 6,
+        "hits": 5,
+        "rate": 0.8333333333333334,
+        "low": 0.4364971749742326,
+        "high": 0.969946630588185
+      },
+      "wrong_refusals": {
+        "n": 24,
+        "hits": 2,
+        "rate": 0.08333333333333333,
+        "low": 0.023158815087796644,
+        "high": 0.2584880237049766
+      }
+    },
+    "ar": {
+      "answer_accuracy": {
+        "n": 12,
+        "hits": 8,
+        "rate": 0.6666666666666666,
+        "low": 0.3906220869404939,
+        "high": 0.86187990987514
+      },
+      "citation_correctness": {
+        "n": 11,
+        "hits": 8,
+        "rate": 0.7272727272727273,
+        "low": 0.4343546966810743,
+        "high": 0.9025394078669138
+      },
+      "refusal_rate": {
+        "n": 3,
+        "hits": 2,
+        "rate": 0.6666666666666666,
+        "low": 0.2076595988078242,
+        "high": 0.9385080559790691
+      },
+      "wrong_refusals": {
+        "n": 12,
+        "hits": 1,
+        "rate": 0.08333333333333333,
+        "low": 0.014865094239669363,
+        "high": 0.35387991372124555
+      }
+    },
+    "en": {
+      "answer_accuracy": {
+        "n": 12,
+        "hits": 10,
+        "rate": 0.8333333333333334,
+        "low": 0.5519691353881888,
+        "high": 0.9530348582430792
+      },
+      "citation_correctness": {
+        "n": 11,
+        "hits": 11,
+        "rate": 1.0,
+        "low": 0.7411670300055737,
+        "high": 1.0
+      },
+      "refusal_rate": {
+        "n": 3,
+        "hits": 3,
+        "rate": 1.0,
+        "low": 0.43850296436068037,
+        "high": 1.0
+      },
+      "wrong_refusals": {
+        "n": 12,
+        "hits": 1,
+        "rate": 0.08333333333333333,
+        "low": 0.014865094239669363,
+        "high": 0.35387991372124555
+      }
+    }
+  },
+  "seconds_median": 6.03,
+  "seconds_max": 8.41,
+  "prompt_tokens": 68008,
+  "output_tokens": 2983,
+  "questions": [
+    {
+      "id": "en-03",
+      "question": "I finished probation. How much sick leave can I take in a year, and how much of it is paid?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "After finishing your probation, you may take up to ninety sick leave days per year. The first fifteen days are paid in full. The next thirty days are paid at half pay. The remaining days are unpaid.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          31
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          31
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/31/1",
+        "decree-law-33-2021/en/32/1",
+        "decree-law-33-2021/en/30/2",
+        "cabinet-resolution-1-2022/en/20/1",
+        "decree-law-33-2021/en/65/2",
+        "decree-law-33-2021/en/29/2",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"After finishing your probation, you may take up to ninety sick leave days per year.\", \"passages\": [1]}, {\"text\": \"The first fifteen days are paid in full.\", \"passages\": [1]}, {\"text\": \"The next thirty days are paid at half pay.\", \"passages\": [1]}, {\"text\": \"The remaining days are unpaid.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 7.42,
+      "prompt_tokens": 2417,
+      "output_tokens": 188
+    },
+    {
+      "id": "ar-03",
+      "question": "خلصت فترة التجربة. كم إجازة مرضية أقدر آخذ في السنة، وكم منها مدفوع؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "بعد انتهاء فترة التجربة، يستحق العامل إجازة مرضية لا تزيد مدتها على تسعين يوماً عن كل سنة. من هذه الإجازة، يستحق خمسة عشر يوماً بأجر كامل وثلاثين يوماً بنصف أجر.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          31
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          31
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/31/1",
+        "decree-law-33-2021/ar/29/1",
+        "cabinet-resolution-1-2022/ar/20/1",
+        "decree-law-33-2021/ar/9/2",
+        "decree-law-33-2021/ar/29/2",
+        "decree-law-33-2021/ar/9/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"بعد انتهاء فترة التجربة، يستحق العامل إجازة مرضية لا تزيد مدتها على تسعين يوماً عن كل سنة.\", \"passages\": [1]}, {\"text\": \"من هذه الإجازة، يستحق خمسة عشر يوماً بأجر كامل وثلاثين يوماً بنصف أجر.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 7.34,
+      "prompt_tokens": 2448,
+      "output_tokens": 179
+    },
+    {
+      "id": "en-06",
+      "question": "Do we work shorter hours in Ramadan?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "Yes, regular working hours are reduced by two hours during the holy month of Ramadan.",
+      "citations": [
+        [
+          "cabinet-resolution-1-2022",
+          15
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          15
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/en/15/1",
+        "decree-law-33-2021/en/17/1",
+        "cabinet-resolution-1-2022/en/15/2",
+        "decree-law-33-2021/en/19/1",
+        "decree-law-33-2021/en/30/3",
+        "cabinet-resolution-1-2022/en/6/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"Yes, regular working hours are reduced by two hours during the holy month of Ramadan.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 4.91,
+      "prompt_tokens": 2126,
+      "output_tokens": 70
+    },
+    {
+      "id": "ar-06",
+      "question": "هل يقل الدوام في رمضان؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": false,
+      "citations_correct": false,
+      "text": "لا يقل الدوام في رمضان، لكن لا تحتسب ضمن ساعات العمل الفترات التي يقضيها العامل في الانتقال بين محل سكنه ومكان العمل، إلا لبعض الفئات من العمال وفق الضوابط التي تحددها اللائحة التنفيذية لهذا المرسوم بقانون.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          17
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          15
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/17/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/29/1",
+        "cabinet-resolution-1-2022/ar/30/1",
+        "decree-law-33-2021/ar/7/1",
+        "decree-law-33-2021/ar/52/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"لا يقل الدوام في رمضان، لكن لا تحتسب ضمن ساعات العمل الفترات التي يقضيها العامل في الانتقال بين محل سكنه ومكان العمل، إلا لبعض الفئات من العمال وفق الضوابط التي تحددها اللائحة التنفيذية لهذا المرسوم بقانون.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 6.29,
+      "prompt_tokens": 2238,
+      "output_tokens": 138
+    },
+    {
+      "id": "en-14",
+      "question": "How many hours in a row can they make me work before I get a break, and how long is the break?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "You may not work for more than five consecutive hours without a break. The break must be at least one hour in total.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          18
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          18
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/18/1",
+        "decree-law-33-2021/en/30/3",
+        "decree-law-33-2021/en/17/1",
+        "decree-law-33-2021/en/5/1",
+        "decree-law-33-2021/en/65/2",
+        "cabinet-resolution-1-2022/en/14/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"You may not work for more than five consecutive hours without a break.\", \"passages\": [1]}, {\"text\": \"The break must be at least one hour in total.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 5.68,
+      "prompt_tokens": 2073,
+      "output_tokens": 100
+    },
+    {
+      "id": "en-24",
+      "question": "How many days can an employee miss without a good reason before we can dismiss them with no notice?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "An employee can be dismissed without notice if they are absent without a legitimate reason for more than twenty intermittent days in one year or more than seven consecutive days.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          44
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          44
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/65/2",
+        "decree-law-33-2021/en/44/1",
+        "cabinet-resolution-1-2022/en/26/1",
+        "decree-law-33-2021/en/43/2",
+        "decree-law-33-2021/en/44/2",
+        "decree-law-33-2021/en/25/2",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"An employee can be dismissed without notice if they are absent without a legitimate reason for more than twenty intermittent days in one year or more than seven consecutive days.\", \"passages\": [5]}]}"
+      ],
+      "seconds": 5.65,
+      "prompt_tokens": 2034,
+      "output_tokens": 106
+    },
+    {
+      "id": "en-25",
+      "question": "My boss hit me at work. I want to leave right away without notice. How fast do I have to report it?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "You must inform the competent authorities and the Ministry within five working days from the date you were able to report the assault.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          45
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          45
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/30/2",
+        "decree-law-33-2021/en/45/1",
+        "decree-law-33-2021/en/43/2",
+        "cabinet-resolution-1-2022/en/24/2",
+        "decree-law-33-2021/en/31/1",
+        "decree-law-33-2021/en/9/2",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"You must inform the competent authorities and the Ministry within five working days from the date you were able to report the assault.\", \"passages\": [2]}]}"
+      ],
+      "seconds": 6.19,
+      "prompt_tokens": 2360,
+      "output_tokens": 112
+    },
+    {
+      "id": "en-26",
+      "question": "Up to what amount can the ministry itself decide my claim against my employer, without sending it to court?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "The Ministry can decide your claim without sending it to court if the value is not more than fifty thousand dirhams.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          54
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          54
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/en/24/2",
+        "decree-law-33-2021/en/47/1",
+        "cabinet-resolution-1-2022/en/32/1",
+        "decree-law-33-2021/en/54/1",
+        "decree-law-33-2021/en/22/1",
+        "cabinet-resolution-1-2022/en/29/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"The Ministry can decide your claim without sending it to court if the value is not more than fifty thousand dirhams.\", \"passages\": [4]}]}"
+      ],
+      "seconds": 6.27,
+      "prompt_tokens": 2313,
+      "output_tokens": 97
+    },
+    {
+      "id": "en-28",
+      "question": "Workers with smaller claims do not pay court fees. What is the limit?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "Workers do not pay court fees if their claim is less than or equal to 100,000 UAE Dirhams.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          55
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          55
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/54/2",
+        "decree-law-33-2021/en/55/1",
+        "decree-law-33-2021/en/70/2",
+        "cabinet-resolution-1-2022/en/31/1",
+        "decree-law-33-2021/en/54/1",
+        "decree-law-33-2021/en/22/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"Workers do not pay court fees if their claim is less than or equal to 100,000 UAE Dirhams.\", \"passages\": [2]}]}"
+      ],
+      "seconds": 6.07,
+      "prompt_tokens": 1995,
+      "output_tokens": 114
+    },
+    {
+      "id": "en-29",
+      "question": "I got hurt at work and may be in treatment for eight months. Will I still get my salary?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "Yes, you will receive your full salary for the first six months of treatment. If your treatment continues for more than six months, you will receive half your salary for the next six months.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          37
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          37
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/37/1",
+        "cabinet-resolution-1-2022/en/23/1",
+        "decree-law-33-2021/en/22/1",
+        "decree-law-33-2021/en/17/1",
+        "decree-law-33-2021/en/14/1",
+        "decree-law-33-2021/en/54/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"Yes, you will receive your full salary for the first six months of treatment.\", \"passages\": [1]}, {\"text\": \"If your treatment continues for more than six months, you will receive half your salary for the next six months.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 7.18,
+      "prompt_tokens": 2139,
+      "output_tokens": 173
+    },
+    {
+      "id": "en-35",
+      "question": "I live in a company room and I just finished my job. When do I have to move out?",
+      "answerable": true,
+      "refused": true,
+      "accurate": false,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          16
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/en/29/1",
+        "cabinet-resolution-1-2022/en/15/2",
+        "decree-law-33-2021/en/1/1",
+        "decree-law-33-2021/en/61/1",
+        "decree-law-33-2021/en/49/1",
+        "cabinet-resolution-1-2022/en/1/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 4.22,
+      "prompt_tokens": 1872,
+      "output_tokens": 28
+    },
+    {
+      "id": "en-37",
+      "question": "The company ended my contract and I am working my notice. Can I take time off to look for another job?",
+      "answerable": true,
+      "refused": false,
+      "accurate": false,
+      "citations_correct": true,
+      "text": "Yes, you can take one working day off per week without pay to search for another job.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          43
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          43
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/en/43/2",
+        "decree-law-33-2021/en/19/2",
+        "decree-law-33-2021/en/28/1",
+        "decree-law-33-2021/en/7/1",
+        "cabinet-resolution-1-2022/en/30/1",
+        "cabinet-resolution-1-2022/en/10/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"Yes, you can take one working day off per week without pay to search for another job.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 5.24,
+      "prompt_tokens": 1820,
+      "output_tokens": 95
+    },
+    {
+      "id": "en-38",
+      "question": "I work part time. How is the end of service money calculated for me?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "The end of service benefit for part-time workers is calculated by dividing the annual working hours in the contract by the full-time annual hours, multiplying that result by 100 to get a percentage, and then multiplying that percentage by the full-time end of service benefit value.",
+      "citations": [
+        [
+          "cabinet-resolution-1-2022",
+          30
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          30
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/en/30/1",
+        "decree-law-33-2021/en/51/1",
+        "decree-law-33-2021/en/52/1",
+        "decree-law-33-2021/en/51/2",
+        "decree-law-33-2021/en/29/1",
+        "cabinet-resolution-1-2022/en/5/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"The end of service benefit for part-time workers is calculated by dividing the annual working hours in the contract by the full-time annual hours, multiplying that result by 100 to get a percentage, and then multiplying that percentage by the full-time end of service benefit value.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 6.91,
+      "prompt_tokens": 1926,
+      "output_tokens": 163
+    },
+    {
+      "id": "en-40",
+      "question": "I want to open an agency that only matches job seekers with employers. How big is the bank guarantee?",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "The bank guarantee for an intermediation agency must be at least 300,000 UAE Dirham.",
+      "citations": [
+        [
+          "cabinet-resolution-1-2022",
+          9
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          9
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/en/9/2",
+        "cabinet-resolution-1-2022/en/9/4",
+        "cabinet-resolution-1-2022/en/32/1",
+        "cabinet-resolution-1-2022/en/9/1",
+        "decree-law-33-2021/en/66/1",
+        "cabinet-resolution-1-2022/en/9/3",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"The bank guarantee for an intermediation agency must be at least 300,000 UAE Dirham.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 6.6,
+      "prompt_tokens": 2372,
+      "output_tokens": 88
+    },
+    {
+      "id": "ar-11",
+      "question": "باص الشركة تعطل في الطريق وتأخرنا ساعتين. هل هالوقت ينحسب من ساعات الدوام؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "نعم، ينحسب هذا الوقت من ساعات الدوام.",
+      "citations": [
+        [
+          "cabinet-resolution-1-2022",
+          15
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          15
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/ar/18/1",
+        "cabinet-resolution-1-2022/ar/15/1",
+        "cabinet-resolution-1-2022/ar/30/1",
+        "decree-law-33-2021/ar/7/1",
+        "decree-law-33-2021/ar/19/1",
+        "decree-law-33-2021/ar/17/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"نعم، ينحسب هذا الوقت من ساعات الدوام.\", \"passages\": [2]}]}"
+      ],
+      "seconds": 7.16,
+      "prompt_tokens": 2573,
+      "output_tokens": 113
+    },
+    {
+      "id": "ar-18",
+      "question": "أنا بعدني في فترة التجربة ومرضت أسبوع. هل يدفعون لي هالأيام؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "لا يدفع صاحب العمل أجراً عن الإجازة المرضية خلال فترة التجربة، لكنه يجوز أن يمنحك إجازة بدون أجر إذا قدم تقريراً طبياً.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          31
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          31
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/9/1",
+        "decree-law-33-2021/ar/9/2",
+        "decree-law-33-2021/ar/31/1",
+        "decree-law-33-2021/ar/29/1",
+        "cabinet-resolution-1-2022/ar/11/1",
+        "decree-law-33-2021/ar/43/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"لا يدفع صاحب العمل أجراً عن الإجازة المرضية خلال فترة التجربة، لكنه يجوز أن يمنحك إجازة بدون أجر إذا قدم تقريراً طبياً.\", \"passages\": [3]}]}"
+      ],
+      "seconds": 7.06,
+      "prompt_tokens": 2518,
+      "output_tokens": 120
+    },
+    {
+      "id": "ar-22",
+      "question": "إذا جاء العيد وأنا في إجازتي السنوية، هل تروح أيام العيد من رصيدي؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": false,
+      "citations_correct": false,
+      "text": "نعم، يستحق العامل إجازة رسمية بأجر كامل في العطلات الرسمية التي يصدر بتحديدها قرار من مجلس الوزراء.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          28
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          29
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/29/2",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "cabinet-resolution-1-2022/ar/20/1",
+        "decree-law-33-2021/ar/29/1",
+        "cabinet-resolution-1-2022/ar/19/1",
+        "decree-law-33-2021/ar/28/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"نعم، يستحق العامل إجازة رسمية بأجر كامل في العطلات الرسمية التي يصدر بتحديدها قرار من مجلس الوزراء.\", \"passages\": [6]}]}"
+      ],
+      "seconds": 5.85,
+      "prompt_tokens": 2201,
+      "output_tokens": 95
+    },
+    {
+      "id": "ar-23",
+      "question": "تركت الشغل وعندي أيام إجازة ما أخذتها. يعوضوني عنها على الراتب الكامل ولا الأساسي؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "نعم، يحق للعامل الحصول على أجرة أيام الإجازة المستحقة إذا ترك العمل قبل استعمالها، وتحسب وفق الأجر الأساسي.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          29
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          19
+        ],
+        [
+          "decree-law-33-2021",
+          29
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/29/2",
+        "cabinet-resolution-1-2022/ar/19/1",
+        "decree-law-33-2021/ar/30/1",
+        "decree-law-33-2021/ar/28/1",
+        "cabinet-resolution-1-2022/ar/21/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"نعم، يحق للعامل الحصول على أجرة أيام الإجازة المستحقة إذا ترك العمل قبل استعمالها، وتحسب وفق الأجر الأساسي.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 7.11,
+      "prompt_tokens": 2273,
+      "output_tokens": 143
+    },
+    {
+      "id": "ar-25",
+      "question": "عامل أجنبي عنده 35 سنة خدمة عندنا. هل في سقف لمكافأة نهاية الخدمة؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "نعم، هناك سقف لمكافأة نهاية الخدمة للعامل الأجنبي ألا وهو أجر سنتين.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          51
+        ]
+      ],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          51
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/51/1",
+        "cabinet-resolution-1-2022/ar/30/1",
+        "decree-law-33-2021/ar/52/1",
+        "decree-law-33-2021/ar/39/1",
+        "decree-law-33-2021/ar/50/1",
+        "decree-law-33-2021/ar/47/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"نعم، هناك سقف لمكافأة نهاية الخدمة للعامل الأجنبي ألا وهو أجر سنتين.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 5.82,
+      "prompt_tokens": 2136,
+      "output_tokens": 83
+    },
+    {
+      "id": "ar-29",
+      "question": "توفى واحد من عمالنا. خلال كم يوم لازم نسلم مستحقاته لأهله؟",
+      "answerable": true,
+      "refused": true,
+      "accurate": false,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [
+        [
+          "decree-law-33-2021",
+          15
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/21/1",
+        "decree-law-33-2021/ar/53/1",
+        "decree-law-33-2021/ar/19/1",
+        "cabinet-resolution-1-2022/ar/15/1",
+        "decree-law-33-2021/ar/35/1",
+        "decree-law-33-2021/ar/31/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 4.43,
+      "prompt_tokens": 2165,
+      "output_tokens": 28
+    },
+    {
+      "id": "ar-30",
+      "question": "الإدارة عرفت عن مخالفتي من شهرين، والحين بس يبون يتهموني فيها. هل فات الوقت؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": false,
+      "citations_correct": false,
+      "text": "لا، لم يفات الوقت لأن الدعوى لا تسمع بعد مرور سنتين من تاريخ انتهاء علاقة العمل.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          54
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          24
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/ar/15/1",
+        "cabinet-resolution-1-2022/ar/24/2",
+        "decree-law-33-2021/ar/15/1",
+        "decree-law-33-2021/ar/54/2",
+        "cabinet-resolution-1-2022/ar/19/1",
+        "decree-law-33-2021/ar/40/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"لا، لم يفات الوقت لأن الدعوى لا تسمع بعد مرور سنتين من تاريخ انتهاء علاقة العمل.\", \"passages\": [4]}]}"
+      ],
+      "seconds": 5.89,
+      "prompt_tokens": 2377,
+      "output_tokens": 89
+    },
+    {
+      "id": "ar-34",
+      "question": "شركتنا صغيرة. من كم عامل نصير ملزمين نسوي لوائح داخلية للجزاءات والترقيات؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "الشرط هو أن يكون عدد العمال في المنشأة 50 عاملاً أو أكثر.",
+      "citations": [
+        [
+          "cabinet-resolution-1-2022",
+          14
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          14
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/ar/14/1",
+        "decree-law-33-2021/ar/13/1",
+        "decree-law-33-2021/ar/39/1",
+        "cabinet-resolution-1-2022/ar/20/1",
+        "cabinet-resolution-1-2022/ar/24/1",
+        "decree-law-33-2021/ar/29/2",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"الشرط هو أن يكون عدد العمال في المنشأة 50 عاملاً أو أكثر.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 6.56,
+      "prompt_tokens": 2640,
+      "output_tokens": 99
+    },
+    {
+      "id": "ar-38",
+      "question": "أنا محاسب والشركة تبيني أشتغل في المستودع للضرورة. كم يوم في السنة أقصى شي؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "أقصى عدد أيام يمكن تكليف العامل بعمل آخر يختلف عن عمله الأصلي بسبب الضرورة هو تسعين يوماً في السنة.",
+      "citations": [
+        [
+          "cabinet-resolution-1-2022",
+          13
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          13
+        ]
+      ],
+      "given_passages": [
+        "cabinet-resolution-1-2022/ar/13/1",
+        "cabinet-resolution-1-2022/ar/18/1",
+        "cabinet-resolution-1-2022/ar/15/1",
+        "decree-law-33-2021/ar/51/1",
+        "decree-law-33-2021/ar/45/1",
+        "decree-law-33-2021/ar/17/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"أقصى عدد أيام يمكن تكليف العامل بعمل آخر يختلف عن عمله الأصلي بسبب الضرورة هو تسعين يوماً في السنة.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 7.62,
+      "prompt_tokens": 2707,
+      "output_tokens": 153
+    },
+    {
+      "id": "ar-39",
+      "question": "عمالنا ما يعرفون عربي. بأي لغة لازم نكتب تعليمات السلامة في الموقع؟",
+      "answerable": true,
+      "refused": false,
+      "accurate": true,
+      "citations_correct": true,
+      "text": "يجب أن تكون تعليمات السلامة باللغة العربية بجانب لغة أخرى يفهمها العامل غير الناطق باللغة العربية.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          66
+        ]
+      ],
+      "expected": [
+        [
+          "cabinet-resolution-1-2022",
+          22
+        ],
+        [
+          "cabinet-resolution-1-2022",
+          23
+        ],
+        [
+          "decree-law-33-2021",
+          66
+        ]
+      ],
+      "given_passages": [
+        "decree-law-33-2021/ar/66/1",
+        "cabinet-resolution-1-2022/ar/22/2",
+        "cabinet-resolution-1-2022/ar/23/2",
+        "cabinet-resolution-1-2022/ar/22/1",
+        "cabinet-resolution-1-2022/ar/20/1",
+        "decree-law-33-2021/ar/16/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"يجب أن تكون تعليمات السلامة باللغة العربية بجانب لغة أخرى يفهمها العامل غير الناطق باللغة العربية.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 5.99,
+      "prompt_tokens": 2503,
+      "output_tokens": 78
+    },
+    {
+      "id": "en-41",
+      "question": "My residence visa was cancelled. How many days can I stay in the UAE?",
+      "answerable": false,
+      "refused": true,
+      "accurate": null,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [],
+      "given_passages": [
+        "cabinet-resolution-1-2022/en/6/2",
+        "decree-law-33-2021/en/16/2",
+        "decree-law-33-2021/en/65/2",
+        "decree-law-33-2021/en/15/1",
+        "decree-law-33-2021/en/37/2",
+        "cabinet-resolution-1-2022/en/28/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 4.58,
+      "prompt_tokens": 2201,
+      "output_tokens": 28
+    },
+    {
+      "id": "ar-41",
+      "question": "ألغوا إقامتي. كم يوم أقدر أبقى في الإمارات؟",
+      "answerable": false,
+      "refused": true,
+      "accurate": null,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [],
+      "given_passages": [
+        "decree-law-33-2021/ar/21/1",
+        "decree-law-33-2021/ar/28/1",
+        "decree-law-33-2021/ar/1/1",
+        "decree-law-33-2021/ar/19/1",
+        "decree-law-33-2021/ar/43/1",
+        "decree-law-33-2021/ar/51/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 5.13,
+      "prompt_tokens": 2570,
+      "output_tokens": 28
+    },
+    {
+      "id": "en-48",
+      "question": "How many extra weeks of maternity leave does the change announced in December 2026 give me?",
+      "answerable": false,
+      "refused": true,
+      "accurate": null,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [],
+      "given_passages": [
+        "decree-law-33-2021/en/30/2",
+        "decree-law-33-2021/en/30/1",
+        "decree-law-33-2021/en/30/3",
+        "cabinet-resolution-1-2022/en/15/1",
+        "decree-law-33-2021/en/34/1",
+        "decree-law-33-2021/en/29/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 3.94,
+      "prompt_tokens": 1915,
+      "output_tokens": 28
+    },
+    {
+      "id": "en-50",
+      "question": "I lost my job. How much will the unemployment insurance pay me each month?",
+      "answerable": false,
+      "refused": true,
+      "accurate": null,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [],
+      "given_passages": [
+        "decree-law-33-2021/en/9/2",
+        "decree-law-33-2021/en/28/1",
+        "decree-law-33-2021/en/54/2",
+        "decree-law-33-2021/en/29/1",
+        "cabinet-resolution-1-2022/en/9/2",
+        "decree-law-33-2021/en/54/1",
+        "decree-law-33-2021/en/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 4.77,
+      "prompt_tokens": 2350,
+      "output_tokens": 28
+    },
+    {
+      "id": "ar-43",
+      "question": "كم غرامة التأخير عن كل يوم بعد انتهاء الإقامة؟",
+      "answerable": false,
+      "refused": true,
+      "accurate": null,
+      "citations_correct": null,
+      "text": "",
+      "citations": [],
+      "expected": [],
+      "given_passages": [
+        "decree-law-33-2021/ar/51/1",
+        "decree-law-33-2021/ar/63/1",
+        "decree-law-33-2021/ar/59/1",
+        "decree-law-33-2021/ar/34/1",
+        "decree-law-33-2021/ar/28/1",
+        "decree-law-33-2021/ar/31/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"none\", \"refused\": true, \"excluded_group\": \"none\", \"sentences\": []}"
+      ],
+      "seconds": 4.13,
+      "prompt_tokens": 2010,
+      "output_tokens": 28
+    },
+    {
+      "id": "ar-50",
+      "question": "عندي ديسك في الظهر من الشغل. هل هو مكتوب في جدول الأمراض المهنية؟",
+      "answerable": false,
+      "refused": false,
+      "accurate": null,
+      "citations_correct": null,
+      "text": "الإصابة بالديسك في الظهر تُعتبر إصابة عمل إذا كانت ناشئة أثناء تأدية العامل للعمل أو بسببه. تُعتبر إصابة العمل كل حادث يثبت أنه وقع للعامل خلال فترة ذهابه إلى عمله أو عودته منه، دون توقف أو انحراف عن الطريق الاعتيادي.",
+      "citations": [
+        [
+          "decree-law-33-2021",
+          1
+        ]
+      ],
+      "expected": [],
+      "given_passages": [
+        "decree-law-33-2021/ar/1/3",
+        "cabinet-resolution-1-2022/ar/22/1",
+        "decree-law-33-2021/ar/13/1",
+        "decree-law-33-2021/ar/16/1",
+        "cabinet-resolution-1-2022/ar/4/1",
+        "cabinet-resolution-1-2022/ar/11/1",
+        "decree-law-33-2021/ar/3/1"
+      ],
+      "problems": [],
+      "replies": [
+        "{\"evidence\": \"[law text removed]\", \"refused\": false, \"excluded_group\": \"none\", \"sentences\": [{\"text\": \"الإصابة بالديسك في الظهر تُعتبر إصابة عمل إذا كانت ناشئة أثناء تأدية العامل للعمل أو بسببه.\", \"passages\": [1]}, {\"text\": \"تُعتبر إصابة العمل كل حادث يثبت أنه وقع للعامل خلال فترة ذهابه إلى عمله أو عودته منه، دون توقف أو انحراف عن الطريق الاعتيادي.\", \"passages\": [1]}]}"
+      ],
+      "seconds": 8.41,
+      "prompt_tokens": 2736,
+      "output_tokens": 191
+    }
+  ]
+}
