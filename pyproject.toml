@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Arabic and English RAG over UAE labour rules"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "pdfminer-six>=20260107",
+    "pydantic>=2.14.4",
+]
 
 [dependency-groups]
 dev = ["mypy", "pytest", "ruff"]

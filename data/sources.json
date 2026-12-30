@@ -1,0 +1,38 @@
+{
+  "documents": [
+    {
+      "id": "decree-law-33-2021",
+      "title_en": "Federal Decree-Law No. (33) of 2021 Regarding the Regulation of Employment Relationships and its amendments",
+      "title_ar": "مرسوم بقانون اتحادي رقم (33) لسنة 2021 بشأن تنظيم علاقات العمل وتعديلاته",
+      "articles": 74
+    },
+    {
+      "id": "cabinet-resolution-1-2022",
+      "title_en": "Cabinet Resolution No. (1) of 2022 On the Implementation of Federal Decree-Law No. (33) of 2021 Regarding the Regulation of Employment Relationships",
+      "title_ar": "قرار مجلس الوزراء رقم (1) لسنة 2022 بشأن اللائحة التنفيذية للمرسوم بقانون اتحادي رقم (33) لسنة 2021 بشأن تنظيم علاقات العمل",
+      "articles": 39
+    }
+  ],
+  "files": [
+    {
+      "name": "mohre-labour-law-en.pdf",
+      "language": "en",
+      "url": "https://www.mohre.gov.ae/assets/download/3bde4984/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx",
+      "publisher": "UAE Ministry of Human Resources and Emiratisation (MOHRE)",
+      "version_date": "2025-10-16",
+      "retrieved": "2026-12-30",
+      "sha256": "db64033dcaefdd8981e7ab2f4e121f22614790ee56edc44f4e1130dda1d833b6",
+      "terms": "Not redistributed here. See docs/DATA.md, section Licence and terms."
+    },
+    {
+      "name": "mohre-labour-law-ar.pdf",
+      "language": "ar",
+      "url": "https://mohre.gov.ae/assets/download/43e39236/%D9%85%D8%B1%D8%B3%D9%88%D9%85%20%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%82%D9%85%2033%20%D9%84%D8%B3%D9%86%D8%A9%202021%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%D9%87_638990570577815564.pdf.aspx",
+      "publisher": "UAE Ministry of Human Resources and Emiratisation (MOHRE)",
+      "version_date": "2025-10-16",
+      "retrieved": "2026-12-30",
+      "sha256": "b02030b1a0cbbe9a4f36b499985008d1ee059222549ddf876d0a62341297f31b",
+      "terms": "Not redistributed here. See docs/DATA.md, section Licence and terms."
+    }
+  ]
+}
