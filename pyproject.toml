@@ -16,7 +16,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["mypy", "pytest", "ruff"]
+dev = [
+    "mypy",
+    "pytest",
+    "ruff",
+    "wasmtime>=51.0.0",
+    "ziglang>=0.17.1",
+]
 
 [build-system]
 requires = ["scikit-build-core>=0.11", "pybind11>=2.13"]
