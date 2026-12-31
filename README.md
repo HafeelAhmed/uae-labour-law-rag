@@ -6,6 +6,20 @@ refused when the documents do not contain it. Everything runs on your own comput
 > Portfolio project. **Not legal advice.** The text is the October 2025 version and does not include the amendment
 > announced on 17 December 2026.
 
+## Try it
+**Full version, on your computer (Windows):** do the [setup](#setup-once) once, then double-click `start.cmd`. It checks
+what is missing, starts Ollama and the page, and opens your browser. Ask a question. To stop everything, press Ctrl+C or
+close the black window.
+
+**Visitor page, one file without a server:** live search of the law by words, and recorded answers of the full version,
+mistakes included. It does not write new answers. It needs the first three setup commands, then:
+```
+uv run python -m uae_rag.demo        # writes dist/demo/index.html
+```
+Double-click `dist/demo/index.html` to open it.
+
+![The visitor page: live search in the browser](docs/visitor-page.png)
+
 ## Problem
 UAE labour rules are spread across long documents, and a wrong answer can mislead people. A chatbot that answers from
 memory sounds sure even when it is wrong, and the reader cannot check it.
@@ -135,7 +149,8 @@ bad answer. Four such questions were tried by hand and none was obeyed; that is 
 | PDF to passages | `src/uae_rag/download.py`, `layout.py`, `articles.py`, `passages.py` |
 | Search and its choices | `src/uae_rag/search.py`, `index.py`, [docs/SEARCH.md](docs/SEARCH.md) |
 | Answer and checks | `src/uae_rag/answer.py`, `ollama.py`, `prompts/`, `config/answer.toml` |
-| Page and API | `src/uae_rag/app.py`, `static/index.html` |
+| Page and API | `src/uae_rag/app.py`, `static/index.html`, `start.py`, `start.cmd` |
+| Visitor page | `src/uae_rag/demo.py`, `static/demo.html`, `cpp/page.cpp` |
 | Scoring | `src/uae_rag/evaluate_search.py`, `run_answers.py`, `evaluate_answers.py` |
 
 ## Setup (once)
@@ -163,6 +178,9 @@ ollama pull qwen3.5:4b               # get the language model (3.3 GB); Ollama m
 ```
 
 ## Run
+Double-click `start.cmd`. If Ollama is already running, it asks you to quit it first, or to go on with search only.
+
+By hand, for other systems or to see each step:
 1. If Ollama is already running (icon near the clock), quit it, so that the settings below count.
 2. In a first PowerShell window, start Ollama and leave the window open:
    ```
@@ -184,6 +202,25 @@ The link under a source downloads the official PDF from the ministry; go to the 
 If Ollama is not running, the page still shows the best passages, marked as search results only.
 Only this computer can open the page. Questions are not saved.
 
+## The visitor page
+| Way to search in a browser | Download | Right article in the first 5 (56 test questions) |
+|---|---|---|
+| **Words, BM25 (chosen)** | 0.8 MB, 0.3 MB compressed | 0.61 |
+| Meaning, embedding model | 135 MB | 0.86 |
+
+The embedding model finds more, but it is a long wait on a phone, and its 118 MB file is above GitHub's limit of 100 MB.
+The C++ word splitter is compiled to WebAssembly, and the BM25 weights are calculated in advance. For all 140 questions
+the page gave the same order of passages as the Python search. The page sends nothing anywhere.
+
+### Put the visitor page online
+Not done, and nothing in this repository does it by itself. The folder `dist/demo/` works on any static file server and
+under any address, such as `/01-uae-rag/`.
+
+**Hosting it republishes parts of the law text.** The page holds up to 300 characters of each of the 285 passages, and a
+list of the words in each one, with links to the official PDFs. Article 3 of the UAE copyright law excludes texts of laws,
+but the ministry's website terms restrict copying ([docs/DATA.md](docs/DATA.md)). Whether to host it is the owner's decision.
+That is why the page is written to `dist/`, which git ignores.
+
 ## Score it again
 ```
 uv run python -m uae_rag.run_answers --split tuning                    # method from config/answer.toml
@@ -193,7 +230,7 @@ uv run python -m uae_rag.evaluate_search --method embedding --split tuning
 A stopped run continues where it was. Choose settings with `tuning` only, and use new questions for a new final score.
 
 Checks used in development: `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`,
-`uv run mypy src tests`. They need neither Ollama nor the PDFs.
+`uv run mypy src tests`. They need neither Ollama nor the PDFs. The first test run compiles the WebAssembly part.
 
 ## Limitations
 - Not legal advice. About one in five answerable final questions did not get a right answer. Always open the source.
@@ -213,4 +250,9 @@ the ministry's website terms restrict copying; the setup downloads them. Details
 [docs/DATA.md](docs/DATA.md). Every download with its licence: [DOWNLOADS.md](DOWNLOADS.md).
 
 ## Licence
-Not chosen yet.
+The code is under the [MIT licence](LICENSE). It does not cover:
+- **The law texts** and quotes from them: see [docs/DATA.md](docs/DATA.md).
+- **The models**, which are downloaded and not included: `multilingual-e5-small` (MIT) and `qwen3.5:4b` (Apache 2.0).
+- **Third-party libraries**, which keep their own licences: MIT, BSD, Apache 2.0, MPL 2.0 and similar. They are installed and
+  not copied here. The visitor page contains small compiled parts of LLVM libc++ (Apache 2.0 with LLVM exception) and
+  wasi-libc (MIT).
