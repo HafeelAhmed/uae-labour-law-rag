@@ -9,7 +9,7 @@ import threading
 import time
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
@@ -23,6 +23,7 @@ from uae_rag.index import IndexNotReadyError
 from uae_rag.layout import Language
 from uae_rag.models import PASSAGES, Document, Strict, load_differences, load_sources
 from uae_rag.ollama import ModelNotInstalledError, ModelUnavailableError, OllamaClient
+from uae_rag.ollama import Reply as ModelReply
 from uae_rag.search import load_search
 from uae_rag.settings import load_prompt, load_settings
 
@@ -161,11 +162,20 @@ def create_app(answer: Answerer, documents: Sequence[Document]) -> FastAPI:
     return app
 
 
-def main() -> None:
+class NoModel:
+    """Used for search only: no question goes to a model, even if Ollama runs."""
+
+    def chat(self, messages: list[dict[str, str]], schema: dict[str, Any]) -> ModelReply:
+        raise ModelUnavailableError("Started with search only")
+
+
+def main(arguments: Sequence[str] | None = None) -> None:
     """Check that everything is ready, then start the page."""
     parser = argparse.ArgumentParser(description="Questions about UAE labour law, with sources")
     parser.add_argument("--port", type=int, default=8000)
-    port = parser.parse_args().port
+    parser.add_argument("--search-only", action="store_true", help="do not use Ollama")
+    options = parser.parse_args(arguments)
+    port = options.port
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(message)s")
     logger.setLevel(logging.INFO)
 
@@ -178,10 +188,13 @@ def main() -> None:
         raise SystemExit(str(err)) from err
     print("[ok] Documents and search index")
 
-    model = OllamaClient(settings)
+    client = OllamaClient(settings)
     try:
-        model.model_digest()
-        print(f"[ok] Ollama with {settings.model}")
+        if options.search_only:
+            print("[ok] Search only, without written answers")
+        else:
+            client.model_digest()
+            print(f"[ok] Ollama with {settings.model}")
     except ModelNotInstalledError as err:
         print(f"[!!] {err} Get it once (3.3 GB, free):\n  ollama pull {settings.model}")
     except ModelUnavailableError:
@@ -189,7 +202,7 @@ def main() -> None:
 
     answer = make_answerer(
         search,
-        model,
+        NoModel() if options.search_only else client,
         load_prompt(settings),
         {"en": load_scope("en"), "ar": load_scope("ar")},
         count=settings.passages,

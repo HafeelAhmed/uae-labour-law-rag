@@ -11,6 +11,7 @@ from uae_rag.answer import Result, Sentence
 from uae_rag.app import MAX_WAITING, create_app
 from uae_rag.index import IndexNotReadyError
 from uae_rag.models import Passage, load_differences, load_sources
+from uae_rag.ollama import ModelUnavailableError
 
 PASSAGES = [
     Passage(
@@ -144,3 +145,8 @@ def test_start_up_says_what_to_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Pa
     monkeypatch.setattr(app_module, "load_search", not_ready)
     with pytest.raises(SystemExit, match="uae_rag.index"):
         app_module.main()
+
+
+def test_search_only_never_asks_a_model() -> None:
+    with pytest.raises(ModelUnavailableError):
+        app_module.NoModel().chat([], {})
