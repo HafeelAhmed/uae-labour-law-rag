@@ -28,7 +28,8 @@ this project does not say so either.
   what is on its website.
 
 To respect both, this repository has no PDF and no full text. The setup commands download the PDFs from MOHRE and rebuild
-the passages on your computer. Only short excerpts appear in the tests and documents. This is one reading, not legal advice.
+the passages on your computer. Only short excerpts appear in the tests and documents. The saved results keep the scores and the
+answers of the model, but not the law text that it copied as evidence. This is one reading, not legal advice.
 
 ## Limitation: a newer amendment is not included
 On 17 December 2026 MOHRE [announced](https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law)

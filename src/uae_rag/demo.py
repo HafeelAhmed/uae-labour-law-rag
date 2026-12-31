@@ -73,10 +73,9 @@ def build_wasm() -> None:
     subprocess.run([*command, "-o", str(WASM)], check=True)  # noqa: S603
 
 
-def excerpt(text: str, around: str = "") -> str:
-    """At most EXCERPT characters, from the start or from the words in `around`."""
-    start = max(text.find(around), 0)
-    if start + len(around) <= EXCERPT:
+def excerpt(text: str, start: int = 0, length: int = 0) -> str:
+    """At most EXCERPT characters, from the beginning or from the part that must be visible."""
+    if start + length <= EXCERPT:
         start = 0
     cut = text[start : start + EXCERPT]
     if start + EXCERPT < len(text):
@@ -111,13 +110,13 @@ def missed_examples(passages: list[Passage]) -> list[str]:
     return missed
 
 
-def source(passage: Passage, around: str = "") -> dict[str, Any]:
+def source(passage: Passage, start: int = 0, length: int = 0) -> dict[str, Any]:
     return {
         "document": passage.document_id,
         "article": passage.article_number,
         "title": passage.article_title,
         "pages": passage.pages,
-        "excerpt": excerpt(passage.text, around),
+        "excerpt": excerpt(passage.text, start, length),
         "url": f"{passage.source_url}#page={passage.pages[0]}",
     }
 
@@ -131,7 +130,6 @@ def recorded(passages: list[Passage], answers: Path = ANSWERS) -> list[dict[str,
     shown = []
     for name, (verdict, reason) in RECORDED.items():
         answer = saved[name]
-        reply = json.loads(answer["replies"][-1])
         given = [by_id[i] for i in answer["given_passages"]]
         cited = [
             next(p for p in given if [p.document_id, p.article_number] == article)
@@ -144,7 +142,9 @@ def recorded(passages: list[Passage], answers: Path = ANSWERS) -> list[dict[str,
                 "text": answer["text"],
                 "verdict": verdict,
                 "reason": reason,
-                "sources": [source(p, reply["evidence"]) for p in cited],
+                "sources": [
+                    source(p, *at) for p, at in zip(cited, answer["evidence_spans"], strict=True)
+                ],
             }
         )
     return shown

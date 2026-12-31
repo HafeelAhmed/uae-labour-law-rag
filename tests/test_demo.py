@@ -95,9 +95,9 @@ def test_excerpt_is_short_and_shows_the_evidence() -> None:
     text = "word " * 200 + "the evidence here " + "more " * 200
     assert demo.excerpt("short") == "short"
     assert demo.excerpt(text).startswith("word") and demo.excerpt(text).endswith("word …")
-    assert demo.excerpt(text, "the evidence").startswith("… the evidence here")
-    assert demo.excerpt(text, "not in the text") == demo.excerpt(text)
-    assert len(demo.excerpt(text, "the evidence")) <= demo.EXCERPT + 4
+    assert demo.excerpt(text, 1000, 12).startswith("… the evidence here")
+    assert demo.excerpt(text, 10, 12) == demo.excerpt(text)
+    assert len(demo.excerpt(text, 1000, 12)) <= demo.EXCERPT + 4
 
 
 def test_recorded_answers_are_the_saved_ones() -> None:

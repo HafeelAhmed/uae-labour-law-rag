@@ -14,7 +14,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import get_args
 
-from uae_rag.answer import Answerer, Result, article, load_scope, make_answerer
+from uae_rag.answer import (
+    NO_EVIDENCE,
+    Answerer,
+    ModelAnswer,
+    Result,
+    article,
+    load_scope,
+    make_answerer,
+)
 from uae_rag.evaluate_answers import Answer, citations_correct, is_accurate, score_answers
 from uae_rag.evaluate_search import METHODS, RESULTS, git
 from uae_rag.evaluation import QUESTIONS, Question, Split, load_questions
@@ -25,6 +33,7 @@ from uae_rag.search import load_search
 from uae_rag.settings import load_prompt, load_settings
 
 CODE = ("src", "cpp", "config", "prompts", "evaluation", "pyproject.toml", "uv.lock")
+LAW_TEXT = "[law text removed]"  # it is not ours to share
 
 
 class Answered(Strict):
@@ -68,6 +77,29 @@ def answer_all(questions: Sequence[Question], answer: Answerer, progress: Path) 
     return done
 
 
+def without_law_text(reply: str) -> str:
+    """The model's reply without the passage words that it copied as evidence."""
+    try:
+        content = json.loads(reply)
+    except ValueError:
+        return LAW_TEXT
+    if not isinstance(content, dict):
+        return LAW_TEXT
+    if str(content.get("evidence", "")).strip(" .").lower() not in NO_EVIDENCE:
+        content["evidence"] = LAW_TEXT
+    return json.dumps(content, ensure_ascii=False)
+
+
+def evidence_spans(answer: Answer, result: Result) -> list[tuple[int, int]]:
+    """Start and length of the copied evidence in each cited passage; (0, 0) if not exact."""
+    if not answer.citations:
+        return []
+    evidence = ModelAnswer.model_validate_json(result.replies[-1]).evidence
+    cited = [next(p for p in result.passages if article(p) == c) for c in answer.citations]
+    starts = [p.text.find(evidence) for p in cited]
+    return [(start, len(evidence)) if start >= 0 else (0, 0) for start in starts]
+
+
 def detail(question: Question, item: Answered) -> dict[str, object]:
     """One question in the results file. Passage texts are left out: they are not ours to share."""
     answer, result = to_answer(item.result), item.result
@@ -87,7 +119,8 @@ def detail(question: Question, item: Answered) -> dict[str, object]:
         "expected": sorted(question.articles),
         "given_passages": [passage.id for passage in result.passages],
         "problems": result.problems,
-        "replies": result.replies,
+        "replies": [without_law_text(reply) for reply in result.replies],
+        "evidence_spans": evidence_spans(answer, result),
         "seconds": item.seconds,
         "prompt_tokens": result.prompt_tokens,
         "output_tokens": result.output_tokens,
