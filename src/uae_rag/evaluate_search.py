@@ -96,7 +96,7 @@ def evaluate(method: str, split: Split, search: Search) -> dict[str, object]:
     result: dict[str, object] = {
         "format_version": 1,
         "created": datetime.now(UTC).isoformat(timespec="seconds"),
-        "questions_status": "Drafted for this project. Not written or checked by Hafeel yet.",
+        "questions_status": "Drafted for this project, not checked by a person yet.",
         "settings": {"method": method, "split": split, "limit": LIMIT},
         "sha256": {
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()

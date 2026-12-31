@@ -24,6 +24,20 @@ WASM = ROOT / "build" / "page.wasm"
 OUTPUT = ROOT / "dist" / "demo" / "index.html"
 EXCERPT = 300  # characters
 
+# Example buttons and the article of the labour law that must come first in the word search.
+EXAMPLES = {
+    "en": {
+        "How many days of annual leave do I get?": 29,
+        "How long can the probationary period be?": 9,
+        "What are the maximum normal working hours?": 17,
+    },
+    "ar": {
+        "كم مدة الإجازة السنوية؟": 29,
+        "ما هي أقصى مدة لفترة التجربة؟": 9,
+        "هل يجوز لصاحب العمل حجز وثائق العامل؟": 13,
+    },
+}
+
 # Recorded answers on the page: verdict and, if needed, what is wrong in the visitor's language.
 # The verdict compares the answer with the law. The automatic score counted ar-64 as right.
 RECORDED = {
@@ -83,6 +97,20 @@ def word_weights(texts: list[str]) -> dict[str, list[float]]:
     }
 
 
+def missed_examples(passages: list[Passage]) -> list[str]:
+    """The example questions that do not find their article first."""
+    missed = []
+    for language, examples in EXAMPLES.items():
+        chosen = [p for p in passages if p.language == language]
+        engine = Bm25([index.searchable(p) for p in chosen], k1=K1, b=B, stem=STEM)
+        for question, article in examples.items():
+            scores = engine.scores(question)
+            first = chosen[scores.index(max(scores))]
+            if (first.document_id, first.article_number) != ("decree-law-33-2021", article):
+                missed.append(question)
+    return missed
+
+
 def source(passage: Passage, around: str = "") -> dict[str, Any]:
     return {
         "document": passage.document_id,
@@ -129,6 +157,7 @@ def page_data(passages: list[Passage]) -> dict[str, Any]:
             f"{d.document_id}/{d.article_number}": {"en": d.en, "ar": d.ar}
             for d in load_differences()
         },
+        "examples": {language: list(examples) for language, examples in EXAMPLES.items()},
         "documents": {d.id: {"en": d.title_en, "ar": d.title_ar} for d in load_sources().documents},
         "recorded": recorded(passages),
     }
@@ -159,6 +188,8 @@ def main() -> None:
         )
     lines = PASSAGES.read_text(encoding="utf-8").splitlines()
     passages = [Passage.model_validate_json(line) for line in lines]
+    if missed := missed_examples(passages):
+        raise SystemExit(f"These example questions no longer find their article: {missed}")
     build_wasm()
     page = render(page_data(passages), WASM.read_bytes()).encode()
     write_atomic(OUTPUT, page)

@@ -130,7 +130,7 @@ def main() -> None:
     report = {
         "format_version": 1,
         "created": datetime.now(UTC).isoformat(timespec="seconds"),
-        "questions_status": "Drafted for this project. Not written or checked by Hafeel yet.",
+        "questions_status": "Drafted for this project, not checked by a person yet.",
         "settings": {
             **settings.model_dump(),
             "search": method,

@@ -1,6 +1,6 @@
 # Test questions
 
-**Drafted for this project. Not written or checked by Hafeel yet.**
+**Drafted for this project, not checked by a person yet.**
 
 `questions.jsonl` holds 140 questions, one per line. `review.md` shows the same questions in an easy-to-read list.
 
@@ -14,12 +14,12 @@ Answerable + unanswerable questions in each split:
 - **Tuning:** for choosing settings.
 - **Test:** the first measurement. The answer checks were changed after a review that followed it, so it is no longer
   unseen.
-- **Final:** new questions written after that review. Score them once, after all changes, and do not tune on them.
+- **Final:** new questions added after that review. Score them once, after all changes, and do not tune on them.
 
 Tuning and test were drawn at random once from the first 100 questions; the split is saved in the file. Ten of those
 questions exist in both languages, to compare the languages; both sides of a pair are in the same split.
 
-## How to review (for Hafeel)
+## How to review
 Open `review.md` next to `questions.jsonl`. For each question:
 - [ ] Would a worker or an HR person really ask it like this? Is the Arabic natural?
 - [ ] Open the article. Does it say what the answer says?
@@ -27,7 +27,7 @@ Open `review.md` next to `questions.jsonl`. For each question:
 - [ ] For "the system should refuse": is the answer really missing from both documents?
 - [ ] Tick the box in `review.md`. If something is wrong, correct the line in `questions.jsonl`.
 
-Start with the ones marked "Check first" or "Note for Hafeel". You can stop at any time and continue later. After editing, run
+Start with the ones marked "Check first" or "Note for the review". You can stop at any time and continue later. After editing, run
 `uv run pytest tests/test_questions.py`: it finds broken lines, unknown articles and answers that miss their own key facts.
 Then run the scoring again. Scores from before and after an edit cannot be compared; each result file stores a
 checksum of the questions. When all are checked, change the line at the top of this file and of `review.md`, and
@@ -67,7 +67,7 @@ All are reported for all questions, Arabic and English, with n. Shares have a 95
 
 ## Known weaknesses
 - Key facts are matched as words. A wrong answer passes if it happens to contain them ("not 14 days" contains 14), and a
-  right answer in unexpected words fails. Yes-or-no questions are the least reliable. Read a sample of answers by hand.
+  right answer in unexpected words fails. Yes-or-no questions are the least reliable. Read a sample of the answers as well.
 - A hit means the right article, not the right part of a long article.
 - Some refusals are a matter of judgement: for a housemaid's days off, "this law does not cover domestic workers" is
   helpful, but it must still be marked as a refusal to count.

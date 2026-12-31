@@ -28,7 +28,7 @@ this project does not say so either.
   what is on its website.
 
 To respect both, this repository has no PDF and no full text. The setup commands download the PDFs from MOHRE and rebuild
-the passages on your computer. Only short excerpts appear in the tests and documents. This is our reading, not legal advice.
+the passages on your computer. Only short excerpts appear in the tests and documents. This is one reading, not legal advice.
 
 ## Limitation: a newer amendment is not included
 On 17 December 2026 MOHRE [announced](https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law)
@@ -59,7 +59,7 @@ problems were found and handled in `src/uae_rag/layout.py` and `articles.py`:
 signatures are left out.
 
 ## How the text was checked
-- **By eye:** 24 Arabic articles were read against images of their pages: labour law 8, 9, 17 to 19, 25 to 31, 44 and
+- **Against page images:** 24 Arabic articles were compared with images of their pages: labour law 8, 9, 17 to 19, 25 to 31, 44 and
   51 to 54, and resolution 8, 9, 17 and 25 to 28. Article 19 was compared up to clause 3 and Article 54 up to clause 3;
   article 9 of the resolution up to the first line of clause 4.
   One error was found: 50،000 in Article 54 came out as 000،50. It was fixed, and a test covers it. No wrong or missing
@@ -68,13 +68,13 @@ signatures are left out.
   compared with its image.
 - **By script, whole text:** every line on the article pages is in a passage. Every Arabic and English word also appears in
   the output of a second tool (pypdf), except three Arabic words. pypdf had broken those three.
-- **Arabic against English:** clause numbers and figures were compared for all 113 articles. Every difference was looked at,
+- **Arabic against English:** clause numbers and figures were compared for all 113 articles. Every difference was compared,
   and the ones that matter are in the next section.
 - **Length:** with the tokenizer of `multilingual-e5-small`, the longest passage with its title is 370 tokens in English and
   435 in Arabic, below the 512 limit.
 
-The Arabic articles not listed above were checked by script only. Nobody who reads Arabic as a first language has reviewed
-the text yet.
+The Arabic articles not listed above were checked by script only. No check here has been
+confirmed by a person yet.
 
 ## Where the Arabic and English texts say different things
 Each was compared on images of both PDF pages. The app shows a warning on these four articles, in the language of the

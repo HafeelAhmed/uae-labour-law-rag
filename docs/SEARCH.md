@@ -10,7 +10,7 @@ Given a question, find the articles that answer it. Three methods share one inte
 | `hybrid` | Joins the 10 best of both by rank: each list gives a passage 1 / (60 + rank) |
 
 ## Results
-The questions were drafted for this project and are **not written or checked by Hafeel yet**. "Hit at 5" is the share of
+The questions were **drafted for this project, not checked by a person yet**. "Hit at 5" is the share of
 answerable questions with a correct article among the first 5 passages; 95% Wilson interval in brackets.
 
 **Test questions (each method was run once, after the settings were fixed)**

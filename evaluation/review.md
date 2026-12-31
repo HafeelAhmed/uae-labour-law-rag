@@ -1,6 +1,6 @@
 # Review sheet
 
-Drafted for this project. Not written or checked by Hafeel yet.
+Drafted for this project, not checked by a person yet.
 
 How to review: see [README.md](README.md). Tick a box by changing `[ ]` to `[x]`.
 The scores use `questions.jsonl`, so make every correction there too.
@@ -71,7 +71,7 @@ The scores use `questions.jsonl`, so make every correction there too.
 - [ ] **en-16** I have been here for eight months. How much annual leave have I earned?
   - Answer: Two days for each month, so 16 days for eight months.
   - Article: Labour law Article 29
-  - Note for Hafeel: "two days a month" alone is accepted as correct, without the total of 16 days. Should the
+  - Note for the review: "two days a month" alone is accepted as correct, without the total of 16 days. Should the
     total be required? Not changed, because scores already exist.
 
 - [ ] **en-17** I did not use all my holiday this year. How much of it can I move to next year?
@@ -396,7 +396,7 @@ The scores use `questions.jsonl`, so make every correction there too.
 - [ ] **ar-45** مطالبتي على الشركة 300 ألف درهم. كم رسوم المحكمة اللي بدفعها؟
   - Answer: غير موجود في الوثائق. المادة 55 تعفي المطالبات حتى 100,000 درهم ولا تذكر مقدار الرسوم فوق ذلك.
   - Article: none, the system should refuse
-  - Note for Hafeel: Article 55 is unclear. The 100,000 limit may apply only to requests, with all labour claims
+  - Note for the review: Article 55 is unclear. The 100,000 limit may apply only to requests, with all labour claims
     free of court fees. Then the answer would be "no fees" and this question would be answerable. en-28 reads the
     article the same way. Not changed, because scores already exist.
 

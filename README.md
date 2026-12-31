@@ -28,9 +28,9 @@ memory sounds sure even when it is wrong, and the reader cannot check it.
 ![A question, its answer and the article it came from](docs/demo.png)
 
 ## Results
-The 140 questions were **drafted for this project. They are not written or checked by Hafeel yet**, so read the scores as
-a first measurement. 30 were used to choose settings (tuning) and 70 for a first test. The last 40, "final", were written
-after an independent review of the project. The developer did not read them until the code was fixed and committed.
+The 140 questions were **drafted for this project, not checked by a person yet**, so read the scores as a first
+measurement. 30 were used to choose settings (tuning) and 70 for a first test. The last 40, "final", were added after a
+separate review of the project. They were kept apart until the code was fixed and committed.
 Brackets hold the 95% interval: with so few questions, the true value can be anywhere in that range.
 
 **Main result: the 40 final questions**, 30 that the documents answer and 10 that they do not
@@ -51,9 +51,9 @@ Brackets hold the 95% interval: with so few questions, the true value can be any
 - **What it shows:** embeddings gave more accurate answers, but BM25 was better at refusing and was ahead in Arabic. The
   intervals overlap, so these 40 questions do not prove that either method is better.
 - Median time per answer: 6.2 seconds, longest 13, on an AMD RX 6600M graphics card. An answer costs nothing.
-- **Read by hand:** the score only looks for facts in the text. The developer read the 30 answerable questions for
-  embeddings. Three answers that counted as accurate are wrong (`ar-51`, `ar-53`, `ar-64`), and two that counted as wrong
-  are right (`en-55`, `en-58`). That makes 24 of 30.
+- **Second look:** the score only looks for facts in the text. The 30 answers with embeddings were read again in a
+  separate review that no person has confirmed. It found that three answers that counted as accurate are wrong (`ar-51`,
+  `ar-53`, `ar-64`), and two that counted as wrong are right (`en-55`, `en-58`). That makes 24 of 30 instead of 25.
 
 **The first 70 test questions, before and after the review**
 
@@ -135,7 +135,7 @@ flowchart TD
    a warning with both versions. The list is in [docs/DATA.md](docs/DATA.md).
 
 The question and the passages are treated as data. The model has no tools, so the worst a hidden instruction can do is a
-bad answer. Four such questions were tried by hand and none was obeyed; that is a small check, not proof.
+bad answer. Four such questions were tried and none was obeyed; that is a small check, not proof.
 
 | Choice | Why |
 |---|---|
@@ -241,7 +241,7 @@ Checks used in development: `uv run pytest`, `uv run ruff check .`, `uv run ruff
   of 2022). No visas, no unemployment insurance, no rules of single free zones.
 - The amendment announced on 17 December 2026 is missing, because its official text was not found. The subjects it
   touches are in [docs/DATA.md](docs/DATA.md).
-- The questions and the Arabic text have not been checked by a native reader yet.
+- The questions, their reference answers and the Arabic text have not been checked by a person yet.
 - One question at a time. It does not remember the question before.
 
 ## Data and terms

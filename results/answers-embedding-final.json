@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "created": "2026-12-30T13:53:30+00:00",
-  "questions_status": "Drafted for this project. Not written or checked by Hafeel yet.",
+  "questions_status": "Drafted for this project, not checked by a person yet.",
   "settings": {
     "base_url": "http://127.0.0.1:11434",
     "model": "qwen3.5:4b",

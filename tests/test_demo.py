@@ -8,7 +8,7 @@ import wasmtime
 
 from uae_rag import demo
 from uae_rag._keyword import Bm25, tokenise
-from uae_rag.models import Passage
+from uae_rag.models import PASSAGES, Passage
 from uae_rag.search import K1, B
 
 TEXTS = [
@@ -112,6 +112,17 @@ def test_recorded_answers_are_the_saved_ones() -> None:
     for language in ("en", "ar"):
         verdicts = {a["verdict"] for a in shown if a["language"] == language}
         assert {"right", "wrong", "refused_rightly"} <= verdicts
+
+
+@pytest.mark.skipif(not PASSAGES.exists(), reason="needs the law text; the build checks it too")
+def test_every_example_finds_its_article_first() -> None:
+    lines = PASSAGES.read_text(encoding="utf-8").splitlines()
+    assert demo.missed_examples([Passage.model_validate_json(line) for line in lines]) == []
+
+
+def test_an_example_that_misses_is_reported() -> None:
+    questions = [question for examples in demo.EXAMPLES.values() for question in examples]
+    assert demo.missed_examples(saved_passages()) == questions
 
 
 def test_page_is_one_file_without_requests() -> None:

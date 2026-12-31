@@ -59,38 +59,36 @@ const TEXT = {
     intro: "Find the article of the UAE labour law, or of its executive regulations, that fits a question about private-sector work.",
     notice: "Not legal advice. The text is the October 2025 version. It does not include the amendment announced on 17 December 2026.",
     "live-badge": "LIVE", "live-title": "Search the law",
-    "live-about": "This search runs in your browser, and your question is not sent anywhere. It looks for the words of your question and does not write an answer. The full version runs on your own computer: it also searches by meaning, and a language model writes an answer from the articles. In a test with 56 questions, the first five results had a right article for 61% of them with this word search and for 86% with search by meaning.",
+    "live-about": "This search runs in your browser, and your question is not sent anywhere. It looks for the words of your question and does not write an answer. The full version runs on your own computer: it also searches by meaning, and a language model writes an answer from the articles. In a test with 56 questions, the first five results had a right article for 61% of them with this word search and for 86% with search by meaning. Everyday wording can miss: the law says \"probationary period\", so \"probation\" does not find it.",
     label: "Your question", send: "Search",
     found: n => `Articles found: ${n}. Best match first.`,
     none: "No article shares a word with your question. Try other words, for example \"notice\" or \"annual leave\".",
     invalid: "Write a question first.", failed: "The search cannot start in this browser. The recorded answers below still work.",
     "recorded-badge": "RECORDED", "recorded-title": "Answers of the full version",
-    "recorded-about": "These answers were saved during a test of the full version on 30 December 2026. Nothing is being written now. The model was qwen3.5:4b, running on a laptop. They were chosen to show good answers, refusals and mistakes, so they do not show how often it is right: of the 30 test questions that the law answers, 24 got a right answer. The questions were drafted for this project and are not written or checked by Hafeel yet.",
+    "recorded-about": "These answers were saved during a test of the full version on 30 December 2026. Nothing is being written now. The model was qwen3.5:4b, running on a laptop. They were chosen to show good answers, refusals and mistakes, so they do not show how often it is right: of the 30 test questions that the law answers, the automatic score counted 25 as right. A separate review of these answers, which no person has confirmed, found 24. The questions were drafted for this project, not checked by a person yet.",
     right: "Right answer", wrong: "Wrong answer", refused_rightly: "Refused, as it should", refused_wrongly: "Refused by mistake",
     refusal: "I can't answer this from the labour law and its executive regulations.",
     differ: "The official Arabic and English texts differ here. Check with the ministry before you rely on this.",
     sources: "Source", article: "Article", page: "PDF page", open: "Full text: official PDF",
     names: { "decree-law-33-2021": "Labour law", "cabinet-resolution-1-2022": "Executive regulations" },
-    examples: ["How many days of annual leave do I get?", "What is the longest probation period?", "Can my employer keep my passport?"],
   },
   ar: {
     title: "قانون العمل الإماراتي: بحث وإجابات مسجلة", other: "English",
     intro: "ابحث عن المادة المناسبة لسؤالك في قانون العمل الإماراتي أو لائحته التنفيذية. النص يخص العمل في القطاع الخاص.",
     notice: "ليست استشارة قانونية. النص هو نسخة أكتوبر 2025، ولا يشمل التعديل المعلن في 17 ديسمبر 2026.",
     "live-badge": "مباشر", "live-title": "ابحث في القانون",
-    "live-about": "يعمل هذا البحث داخل متصفحك، ولا يُرسل سؤالك إلى أي مكان. يبحث عن كلمات سؤالك ولا يكتب إجابة. النسخة الكاملة تعمل على جهازك: تبحث أيضاً بالمعنى، ويكتب نموذج لغوي إجابة من المواد. في اختبار من 56 سؤالاً، ظهرت مادة صحيحة ضمن أول خمس نتائج في 61% من الأسئلة بهذا البحث بالكلمات، وفي 86% منها عند البحث بالمعنى.",
+    "live-about": "يعمل هذا البحث داخل متصفحك، ولا يُرسل سؤالك إلى أي مكان. يبحث عن كلمات سؤالك ولا يكتب إجابة. النسخة الكاملة تعمل على جهازك: تبحث أيضاً بالمعنى، ويكتب نموذج لغوي إجابة من المواد. في اختبار من 56 سؤالاً، ظهرت مادة صحيحة ضمن أول خمس نتائج في 61% من الأسئلة بهذا البحث بالكلمات، وفي 86% منها عند البحث بالمعنى. قد لا يجد البحث الكلمات اليومية: يقول القانون \"الوثائق الرسمية\"، فلا تكفي كلمة \"جواز السفر\".",
     label: "سؤالك", send: "ابحث",
     found: n => `عدد المواد: ${n}. الأقرب أولاً.`,
     none: "لا توجد مادة فيها كلمة من سؤالك. جرّب كلمات أخرى، مثل \"إنذار\" أو \"إجازة سنوية\".",
     invalid: "اكتب سؤالاً أولاً.", failed: "لا يمكن تشغيل البحث في هذا المتصفح. الإجابات المسجلة أدناه ما زالت تعمل.",
     "recorded-badge": "مسجلة", "recorded-title": "إجابات النسخة الكاملة",
-    "recorded-about": "حُفظت هذه الإجابات أثناء اختبار النسخة الكاملة في 30 ديسمبر 2026، ولا يُكتب شيء الآن. النموذج هو qwen3.5:4b على حاسوب محمول. اختيرت لتُظهر إجابات جيدة وحالات رفض وأخطاء، فهي لا تبيّن نسبة الإجابات الصحيحة: من 30 سؤالاً يجيب عنها القانون، حصل 24 على إجابة صحيحة. صيغت الأسئلة لهذا المشروع، ولم يكتبها حفيل ولم يراجعها بعد.",
+    "recorded-about": "حُفظت هذه الإجابات أثناء اختبار النسخة الكاملة في 30 ديسمبر 2026، ولا يُكتب شيء الآن. النموذج هو qwen3.5:4b على حاسوب محمول. اختيرت لتُظهر إجابات جيدة وحالات رفض وأخطاء، فهي لا تبيّن نسبة الإجابات الصحيحة: من 30 سؤالاً يجيب عنها القانون، عدّ التقييم الآلي 25 إجابة صحيحة. ووجدت مراجعة منفصلة لهذه الإجابات، لم يؤكدها أي شخص، أن 24 منها صحيحة. صيغت الأسئلة لهذا المشروع، ولم يراجعها أي شخص بعد.",
     right: "إجابة صحيحة", wrong: "إجابة خاطئة", refused_rightly: "رفض في محله", refused_wrongly: "رفض بالخطأ",
     refusal: "لا أستطيع الإجابة عن هذا السؤال من قانون العمل ولائحته التنفيذية.",
     differ: "النصان الرسميان العربي والإنجليزي مختلفان هنا. تأكد من الوزارة قبل الاعتماد على هذا النص.",
     sources: "المصدر", article: "المادة", page: "صفحة الملف", open: "النص الكامل: الملف الرسمي",
     names: { "decree-law-33-2021": "قانون العمل", "cabinet-resolution-1-2022": "اللائحة التنفيذية" },
-    examples: ["كم مدة الإجازة السنوية؟", "ما هي أقصى مدة لفترة التجربة؟", "هل يحق لصاحب العمل حجز جواز السفر؟"],
   },
 };
 let splitter;
@@ -161,7 +159,7 @@ function setLanguage(language) {
   for (const id of ["error", "status"]) $(id).textContent = "";
   $("examples").replaceChildren();
   $("results").replaceChildren();
-  for (const example of text.examples) {
+  for (const example of DATA.examples[language]) {
     const button = add($("examples"), "button", example);
     button.type = "button";
     button.onclick = () => { $("question").value = example; $("form").requestSubmit(); };
